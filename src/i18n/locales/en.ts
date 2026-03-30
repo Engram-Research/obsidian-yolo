@@ -821,7 +821,7 @@ export const en: TranslationKeys = {
 
   chat: {
     placeholder:
-      'Type a message...「@ to add references, / to choose a skill」',
+      'Type a message... (@ to add references, / to choose a skill)',
     placeholderCompact: 'Click to expand and edit...',
     sendMessage: 'Send message',
     newChat: 'New chat',

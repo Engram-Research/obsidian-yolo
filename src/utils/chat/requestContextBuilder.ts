@@ -294,6 +294,17 @@ export class RequestContextBuilder {
       ? `## Potentially Relevant Snippets from the current vault
 ${message.similaritySearchResults
   .map(({ path, content, metadata }) => {
+    // Format LightRAG graph results with wiki links
+    const isGraphResult =
+      path === 'Graph memory' || metadata.startLine === 0
+    if (isGraphResult && this.settings.lightRag?.enabled) {
+      const sourcePath = path === 'Graph memory' ? path : path
+      const wikiLink =
+        sourcePath !== 'Graph memory'
+          ? `Source: [[${sourcePath.replace(/\.md$/, '')}]]`
+          : 'Source: Graph memory'
+      return `${wikiLink}\n${content}\n\n`
+    }
     const numberedContent = this.addLineNumbersToContent({
       content,
       startLine: metadata.startLine,
@@ -548,6 +559,16 @@ ${message.annotations
         filePrompt = `## Potentially Relevant Snippets from the current vault
 ${similaritySearchResults
   .map(({ path, content, metadata }) => {
+    // Format LightRAG graph results with wiki links
+    const isGraphResult =
+      path === 'Graph memory' || metadata.startLine === 0
+    if (isGraphResult && this.settings.lightRag?.enabled) {
+      const wikiLink =
+        path !== 'Graph memory'
+          ? `Source: [[${path.replace(/\.md$/, '')}]]`
+          : 'Source: Graph memory'
+      return `${wikiLink}\n${content}\n\n`
+    }
     const newContent = this.addLineNumbersToContent({
       content,
       startLine: metadata.startLine,
@@ -700,15 +721,37 @@ ${await this.getWebsiteContent(url)}
       ? this.buildRAGBehaviorSection(hasTools)
       : this.buildDefaultBehaviorSection(hasTools)
 
-    // Combine all sections: user instructions first, then base behavior
-    const sections = [customInstructionsSection, baseBehaviorSection].filter(
-      Boolean,
-    )
+    // Build LightRAG graph context section if enabled
+    const lightRagSection = this.buildLightRagContextSection()
+
+    // Combine all sections: user instructions first, then base behavior, then graph context
+    const sections = [
+      customInstructionsSection,
+      baseBehaviorSection,
+      lightRagSection,
+    ].filter(Boolean)
 
     return {
       role: 'system',
       content: sections.join('\n\n'),
     }
+  }
+
+  private buildLightRagContextSection(): string | null {
+    const lightRag = this.settings.lightRag
+    if (!lightRag?.enabled) return null
+
+    const parts: string[] = []
+    parts.push(`## Graph Context
+You have access to a LightRAG knowledge graph that indexes the user's vault content.
+When graph context is provided in query results, use it to inform your responses with entity and relationship information.`)
+
+    if (lightRag.showCitations) {
+      parts.push(`When referencing information from the graph, cite source files using [[wiki links]] format (e.g., [[filename]]).
+If a source path is provided in graph results, convert it to an Obsidian wiki link.`)
+    }
+
+    return parts.join('\n')
   }
 
   private async buildCustomInstructionsSection(

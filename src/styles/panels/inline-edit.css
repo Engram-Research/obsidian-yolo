@@ -1,0 +1,194 @@
+/* ============================================
+   Inline Edit Popup (Ctrl+K)
+   ============================================ */
+
+/* Overlay root */
+.smtcmp-inline-edit-overlay-host {
+  position: relative;
+}
+
+.smtcmp-inline-edit-overlay-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.smtcmp-inline-edit-overlay {
+  position: absolute;
+  pointer-events: auto;
+  z-index: 11;
+  animation: smtcmp-inline-edit-enter 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes smtcmp-inline-edit-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Popup container */
+.smtcmp-inline-edit-popup {
+  width: 340px;
+  background: var(--background-primary);
+  border: 1px solid
+    color-mix(in srgb, var(--interactive-accent) 30%, transparent);
+  border-radius: var(--radius-m);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--interactive-accent) 8%, transparent),
+    0 8px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* Input row */
+.smtcmp-inline-edit-input-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.smtcmp-inline-edit-input {
+  flex: 1;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  padding: 4px 6px;
+  min-width: 0;
+}
+
+.smtcmp-inline-edit-input::placeholder {
+  color: var(--text-faint);
+}
+
+.smtcmp-inline-edit-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-s);
+  border: none !important;
+  background: var(--interactive-accent) !important;
+  color: var(--text-on-accent) !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+
+.smtcmp-inline-edit-submit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.smtcmp-inline-edit-submit:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+/* Stream preview */
+.smtcmp-inline-edit-preview {
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.smtcmp-inline-edit-preview-text {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+/* Templates section */
+.smtcmp-inline-edit-templates {
+  padding: 6px;
+}
+
+/* Category tabs */
+.smtcmp-inline-edit-category-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 2px 6px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  margin-bottom: 6px;
+}
+
+.smtcmp-inline-edit-category-tab {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  padding: 3px 8px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.smtcmp-inline-edit-category-tab:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover) !important;
+}
+
+.smtcmp-inline-edit-category-tab.active {
+  color: var(--interactive-accent);
+  background: color-mix(
+    in srgb,
+    var(--interactive-accent) 12%,
+    transparent
+  ) !important;
+}
+
+/* Template buttons */
+.smtcmp-inline-edit-template-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.smtcmp-inline-edit-template-btn {
+  border: 1px solid var(--background-modifier-border) !important;
+  background: var(--background-primary) !important;
+  box-shadow: none !important;
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  white-space: nowrap;
+}
+
+.smtcmp-inline-edit-template-btn:hover {
+  background: color-mix(
+    in srgb,
+    var(--interactive-accent) 10%,
+    transparent
+  ) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--interactive-accent) 40%,
+    transparent
+  ) !important;
+}
+
+.smtcmp-inline-edit-template-btn:active {
+  transform: scale(0.97);
+}

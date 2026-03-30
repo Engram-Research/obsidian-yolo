@@ -1,5 +1,41 @@
 /* Settings */
 
+/* Password input with show/hide toggle */
+.smtcmp-password-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.smtcmp-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-s);
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+
+.smtcmp-password-toggle:hover {
+  color: var(--text-normal);
+}
+
+/* Shared animation easing curves and timings */
+.workspace-leaf-content[data-type="smtcmp-chat-view"] {
+  --smtcmp-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --smtcmp-ease-pop: cubic-bezier(0.16, 1, 0.3, 1);
+  --smtcmp-ease-bounce: cubic-bezier(0.4, 1.2, 0.4, 1);
+  --smtcmp-duration-micro: 120ms;
+  --smtcmp-duration-state: 200ms;
+  --smtcmp-duration-transition: 300ms;
+}
+
 .smtcmp-settings-support-smart-composer {
   border-top: none;
 }
@@ -1313,4 +1349,14 @@
     border-radius: 0 var(--button-radius) var(--button-radius) 0 !important;
     border-left: none !important;
   }
+}
+
+/* Mobile settings adjustments */
+body.is-mobile .smtcmp-settings-container {
+  padding: var(--size-4-2);
+}
+
+body.is-mobile .smtcmp-settings-tabs {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }

@@ -227,3 +227,53 @@
   .setting-item-description {
   margin-top: 6px;
 }
+
+/* API Keys Overview */
+.smtcmp-api-keys-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1);
+  padding: var(--size-4-3);
+  margin-bottom: var(--size-4-4);
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+}
+.smtcmp-api-keys-overview-title {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
+  margin-bottom: var(--size-4-1);
+}
+.smtcmp-api-key-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-2-3) var(--size-4-2);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  font-size: var(--font-ui-smaller);
+}
+.smtcmp-api-key-row:hover {
+  background: var(--background-modifier-hover);
+}
+.smtcmp-api-key-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.smtcmp-api-key-status.configured {
+  background: var(--text-success);
+}
+.smtcmp-api-key-status.missing {
+  background: var(--text-error);
+}
+.smtcmp-api-key-provider {
+  flex: 1;
+  color: var(--text-normal);
+}
+.smtcmp-api-key-label {
+  color: var(--text-muted);
+  font-size: var(--font-smallest);
+}

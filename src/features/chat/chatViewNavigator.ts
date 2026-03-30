@@ -61,6 +61,27 @@ export class ChatViewNavigator {
     }
   }
 
+  async openConversation(conversationId: string) {
+    const leaf = this.plugin.app.workspace.getLeavesOfType(CHAT_VIEW_TYPE)[0]
+
+    // Ensure chat view is open
+    await (leaf ?? this.plugin.app.workspace.getRightLeaf(false))?.setViewState(
+      {
+        type: CHAT_VIEW_TYPE,
+        active: true,
+      },
+    )
+
+    const targetLeaf =
+      leaf ?? this.plugin.app.workspace.getLeavesOfType(CHAT_VIEW_TYPE)[0]
+    if (targetLeaf) {
+      await this.plugin.app.workspace.revealLeaf(targetLeaf)
+      if (targetLeaf.view instanceof ChatView) {
+        targetLeaf.view.loadConversation(conversationId)
+      }
+    }
+  }
+
   async addSelectionToChat(editor: Editor, view: MarkdownView) {
     const data = getMentionableBlockData(editor, view)
     if (!data) return

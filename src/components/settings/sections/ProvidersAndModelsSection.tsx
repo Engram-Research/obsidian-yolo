@@ -22,11 +22,12 @@ import {
   Trash2,
 } from 'lucide-react'
 import { App, Notice } from 'obsidian'
-import React, { useMemo, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 
 import {
   DEFAULT_CHAT_MODELS,
   DEFAULT_EMBEDDING_MODELS,
+  DEFAULT_PROVIDERS,
   PROVIDER_TYPES_INFO,
 } from '../../../constants'
 import { useLanguage } from '../../../contexts/language-context'
@@ -552,6 +553,61 @@ function EmbeddingModelRow({
   )
 }
 
+type ApiKeysOverviewProps = {
+  providers: LLMProvider[]
+  onProviderClick: (providerId: string) => void
+}
+
+function ApiKeysOverview({ providers, onProviderClick }: ApiKeysOverviewProps) {
+  // Show only providers whose type has a defaultProviderId (i.e. well-known providers)
+  const overviewProviders = useMemo(() => {
+    const defaultProviderIds = new Set(
+      DEFAULT_PROVIDERS.map((p) => p.id).filter(Boolean),
+    )
+    return providers.filter((p) => defaultProviderIds.has(p.id))
+  }, [providers])
+
+  if (overviewProviders.length === 0) return null
+
+  return (
+    <div className="smtcmp-api-keys-overview">
+      <div className="smtcmp-api-keys-overview-title">API Keys</div>
+      {overviewProviders.map((provider) => {
+        const hasKey = !!provider.apiKey
+        const typeInfo =
+          PROVIDER_TYPES_INFO[
+            provider.type as keyof typeof PROVIDER_TYPES_INFO
+          ]
+        const label = typeInfo?.label ?? provider.id
+
+        return (
+          <div
+            key={provider.id}
+            className="smtcmp-api-key-row"
+            onClick={() => onProviderClick(provider.id)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                onProviderClick(provider.id)
+              }
+            }}
+          >
+            <span
+              className={`smtcmp-api-key-status ${hasKey ? 'configured' : 'missing'}`}
+            />
+            <span className="smtcmp-api-key-provider">{label}</span>
+            <span className="smtcmp-api-key-label">
+              {hasKey ? 'Configured' : 'Not set'}
+            </span>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 type Translator = ReturnType<typeof useLanguage>['t']
 
 export function ProvidersAndModelsSection({
@@ -911,6 +967,27 @@ export function ProvidersAndModelsSection({
     })()
   }
 
+  const handleApiKeyOverviewClick = useCallback(
+    (providerId: string) => {
+      // Expand the provider
+      setExpandedProviders((prev) => {
+        const next = new Set(prev)
+        next.add(providerId)
+        return next
+      })
+      // Scroll to the provider section after a tick to allow DOM to update
+      requestAnimationFrame(() => {
+        const el = document.querySelector(
+          `.smtcmp-provider-section[data-provider-id="${providerId}"]`,
+        )
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+        }
+      })
+    },
+    [],
+  )
+
   const triggerProviderDropSuccessFeedback = (movedId: string) => {
     const tryFind = (attempt = 0) => {
       const movedSection = document.querySelector(
@@ -945,6 +1022,11 @@ export function ProvidersAndModelsSection({
           {t('settings.providers.howToGetApiKeys')}
         </a>
       </div>
+
+      <ApiKeysOverview
+        providers={settings.providers}
+        onProviderClick={handleApiKeyOverviewClick}
+      />
 
       <div className="smtcmp-providers-models-container">
         <DndContext

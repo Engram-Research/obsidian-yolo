@@ -1,7 +1,17 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
 import { useLanguage } from '../../contexts/language-context'
 import { useSettings } from '../../contexts/settings-context'
+import {
+  BUILTIN_RESEARCH_TEMPLATES,
+  BUILTIN_WRITING_TEMPLATES,
+} from '../../features/editor/inline-edit/templates'
 
 import type { SelectionInfo } from './SelectionManager'
 
@@ -44,49 +54,67 @@ export function SelectionActionsMenu({
   const { t } = useLanguage()
   const { settings } = useSettings()
   const menuRef = useRef<HTMLDivElement>(null)
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([])
   const [position, setPosition] = useState({ left: 0, top: 0 })
   const [isVisible, setIsVisible] = useState(false)
+  const [focusedIndex, setFocusedIndex] = useState(-1)
   const showTimerRef = useRef<number | null>(null)
 
   const defaultActions = useMemo<SelectionActionPreset[]>(
     () => [
       {
         id: 'custom-rewrite',
-        label: t('selection.actions.customRewrite', '自定义改写'),
+        label: t('selection.actions.customRewrite', 'Custom rewrite'),
         instruction: '',
         mode: 'rewrite' as const,
         rewriteBehavior: 'custom' as const,
       },
       {
         id: 'custom-ask',
-        label: t('selection.actions.customAsk', '自定义提问'),
+        label: t('selection.actions.customAsk', 'Custom ask'),
         instruction: '',
         mode: 'ask' as const,
       },
       {
         id: 'add-to-sidebar',
-        label: t('selection.actions.addToSidebar', '添加到侧边栏'),
+        label: t('selection.actions.addToSidebar', 'Add to sidebar'),
         instruction: '',
         mode: 'chat-input' as const,
       },
       {
         id: 'explain',
-        label: t('selection.actions.explain', '深入解释'),
-        instruction: t('selection.actions.explain', '深入解释'),
+        label: t('selection.actions.explain', 'Explain in depth'),
+        instruction: t('selection.actions.explain', 'Explain in depth'),
         mode: 'ask' as const,
       },
       {
         id: 'suggest',
-        label: t('selection.actions.suggest', '提供建议'),
-        instruction: t('selection.actions.suggest', '提供建议'),
+        label: t('selection.actions.suggest', 'Provide suggestions'),
+        instruction: t('selection.actions.suggest', 'Provide suggestions'),
         mode: 'ask' as const,
       },
       {
         id: 'translate-to-chinese',
-        label: t('selection.actions.translateToChinese', '翻译成中文'),
-        instruction: t('selection.actions.translateToChinese', '翻译成中文'),
+        label: t('selection.actions.translateToChinese', 'Translate to Chinese'),
+        instruction: t('selection.actions.translateToChinese', 'Translate to Chinese'),
         mode: 'ask' as const,
       },
+      // Built-in writing templates
+      ...BUILTIN_WRITING_TEMPLATES.filter((t) => t.enabled).map((tmpl) => ({
+        id: `template-${tmpl.id}`,
+        label: tmpl.label,
+        instruction: tmpl.instruction,
+        mode: 'rewrite' as const,
+        rewriteBehavior: 'preset' as const,
+      })),
+      // Built-in research templates
+      ...BUILTIN_RESEARCH_TEMPLATES.filter((t) => t.enabled).map((tmpl) => ({
+        id: `template-${tmpl.id}`,
+        label: tmpl.label,
+        instruction: tmpl.instruction,
+        mode: 'rewrite' as const,
+        rewriteBehavior: 'preset' as const,
+      })),
     ],
     [t],
   )
@@ -231,6 +259,50 @@ export function SelectionActionsMenu({
     await action.handler()
   }
 
+  // Keyboard navigation for menu items
+  useEffect(() => {
+    if (!isVisible) {
+      setFocusedIndex(-1)
+      return
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      switch (e.key) {
+        case 'ArrowDown': {
+          e.preventDefault()
+          setFocusedIndex((prev) => {
+            const next = prev < actions.length - 1 ? prev + 1 : 0
+            itemRefs.current[next]?.focus()
+            return next
+          })
+          break
+        }
+        case 'ArrowUp': {
+          e.preventDefault()
+          setFocusedIndex((prev) => {
+            const next = prev > 0 ? prev - 1 : actions.length - 1
+            itemRefs.current[next]?.focus()
+            return next
+          })
+          break
+        }
+        case 'Enter':
+        case ' ': {
+          if (focusedIndex >= 0 && focusedIndex < actions.length) {
+            e.preventDefault()
+            void actions[focusedIndex].handler()
+          }
+          break
+        }
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [actions, focusedIndex, isVisible])
+
   const positionStyles = useMemo(
     () => ({
       left: `${Math.round(position.left)}px`,
@@ -249,12 +321,18 @@ export function SelectionActionsMenu({
       style={positionStyles}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      role="menu"
     >
       <div className="smtcmp-selection-menu-content">
-        {actions.map((action) => (
+        {actions.map((action, actionIndex) => (
           <button
             key={action.id}
+            ref={(el) => {
+              itemRefs.current[actionIndex] = el
+            }}
             type="button"
+            role="menuitem"
+            aria-label={action.label}
             className="smtcmp-selection-menu-item"
             onClick={() => void handleActionClick(action)}
           >

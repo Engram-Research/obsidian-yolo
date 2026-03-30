@@ -1244,7 +1244,7 @@ export function QuickAskPanel({
         })
 
         if (!plan) {
-          throw new Error('当前内容不包含可应用的编辑计划。')
+          throw new Error('Current content does not contain an applicable edit plan.')
         }
 
         const materialized = materializeTextEditPlan({
@@ -1260,7 +1260,7 @@ export function QuickAskPanel({
         }
 
         if (materialized.appliedCount === 0) {
-          throw new Error('当前编辑计划未匹配到可修改内容，请重新生成。')
+          throw new Error('Edit plan did not match any modifiable content. Please regenerate.')
         }
 
         await plugin.openApplyReview({

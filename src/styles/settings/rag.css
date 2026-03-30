@@ -1,31 +1,31 @@
 /* RAG index progress */
 .smtcmp-rag-progress {
   margin-top: 1em;
-  padding: 12px;
+  padding: var(--size-4-3);
   background-color: var(--background-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius-m);
   border: 1px solid var(--background-modifier-border);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .smtcmp-rag-progress .setting-item-heading {
-  margin-bottom: 12px;
-  font-size: 14px;
-  font-weight: 600;
+  margin-bottom: var(--size-4-3);
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
   color: var(--text-normal);
 }
 
 .smtcmp-rag-progress-summary {
-  margin-bottom: 12px;
-  padding-bottom: 12px;
+  margin-bottom: var(--size-4-3);
+  padding-bottom: var(--size-4-3);
   border-bottom: 1px solid var(--background-modifier-border);
 }
 
 .smtcmp-rag-progress-stats {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--size-4-2);
+  font-size: var(--font-ui-small);
   color: var(--text-muted);
 }
 
@@ -35,9 +35,9 @@
 
 .smtcmp-rag-progress-file-stats {
   display: flex;
-  gap: 12px;
-  margin-top: 6px;
-  font-size: 12px;
+  gap: var(--size-4-3);
+  margin-top: var(--size-2-3);
+  font-size: var(--font-ui-smaller);
 }
 
 .smtcmp-rag-progress-file-stats .mod-success {
@@ -53,23 +53,23 @@
 }
 
 .smtcmp-rag-progress-current {
-  margin-bottom: 12px;
-  padding: 8px;
+  margin-bottom: var(--size-4-3);
+  padding: var(--size-4-2);
   background-color: var(--background-primary);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   border-left: 3px solid var(--interactive-accent);
 }
 
 .smtcmp-rag-progress-current-label {
-  font-size: 11px;
+  font-size: var(--font-smallest);
   color: var(--text-muted);
-  margin-bottom: 4px;
+  margin-bottom: var(--size-4-1);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .smtcmp-rag-progress-current-file {
-  font-size: 13px;
+  font-size: var(--font-ui-small);
   color: var(--text-normal);
   font-family: var(--font-monospace);
   white-space: nowrap;
@@ -78,29 +78,29 @@
 }
 
 .smtcmp-rag-progress-folders {
-  margin-top: 12px;
+  margin-top: var(--size-4-3);
 }
 
 .smtcmp-rag-progress-folders-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
+  gap: var(--size-4-3);
 }
 
 .smtcmp-rag-progress-folders-header {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
   color: var(--text-muted);
-  margin-bottom: 8px;
+  margin-bottom: var(--size-4-2);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .smtcmp-rag-progress-folder {
-  margin-bottom: 10px;
-  padding: 10px;
+  margin-bottom: var(--size-4-2);
+  padding: var(--size-4-2);
   background-color: var(--background-primary);
-  border-radius: 8px;
+  border-radius: var(--radius-m);
   border: 1px solid var(--background-modifier-border);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition:
@@ -111,7 +111,7 @@
 .smtcmp-rag-progress-folder.is-active {
   background-color: var(--background-primary-alt);
   border-left: 2px solid var(--interactive-accent);
-  padding-left: 6px;
+  padding-left: var(--size-2-3);
 }
 
 .smtcmp-rag-progress-folder:hover {
@@ -122,7 +122,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: var(--size-2-3);
 }
 
 .smtcmp-rag-progress-folder-header {
@@ -138,8 +138,8 @@
 }
 
 .smtcmp-rag-progress-folder-name {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-medium);
   color: var(--text-normal);
   white-space: nowrap;
   overflow: hidden;
@@ -148,7 +148,7 @@
 }
 
 .smtcmp-rag-progress-folder-count {
-  font-size: 11px;
+  font-size: var(--font-smallest);
   color: var(--text-muted);
 }
 
@@ -177,16 +177,16 @@
 .smtcmp-rag-progress-bar-text {
   position: absolute;
   top: 50%;
-  right: 8px;
+  right: var(--size-4-2);
   transform: translateY(-50%);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--font-smallest);
+  font-weight: var(--font-semibold);
   color: var(--text-normal);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .smtcmp-rag-progress-folder-files {
-  margin-top: 8px;
+  margin-top: var(--size-4-2);
   padding-left: 14px;
   list-style: disc;
   max-height: 180px;
@@ -194,7 +194,7 @@
 }
 
 .smtcmp-rag-progress-folder-files li {
-  font-size: 12px;
+  font-size: var(--font-ui-smaller);
   color: var(--text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -204,13 +204,13 @@
 .smtcmp-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: var(--size-2-3);
+  font-size: var(--font-smallest);
   color: var(--text-muted);
   background: var(--background-modifier-hover);
   border: 1px solid var(--background-modifier-border);
   border-radius: 999px;
-  padding: 2px 8px;
+  padding: 2px var(--size-4-2);
 }
 
 @keyframes smtcmp-rag-pulse {
@@ -249,7 +249,7 @@
 }
 
 .smtcmp-rag-collapse {
-  margin-top: 8px;
+  margin-top: var(--size-4-2);
   border-top: 1px solid var(--background-modifier-border);
 }
 
@@ -257,13 +257,13 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--size-4-2);
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   appearance: none;
-  padding: 8px 0;
+  padding: var(--size-4-2) 0;
   color: var(--text-normal);
   cursor: pointer;
 }
@@ -280,7 +280,7 @@
 }
 
 .smtcmp-rag-collapse-title {
-  font-weight: 600;
+  font-weight: var(--font-semibold);
 }
 
 .smtcmp-rag-collapse-spacer {
@@ -289,11 +289,11 @@
 
 .smtcmp-rag-collapse-summary {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-ui-smaller);
 }
 
 .smtcmp-rag-collapse-content {
-  padding: 8px 0 0 20px;
+  padding: var(--size-4-2) 0 0 20px;
 }
 
 .smtcmp-rag-minimal-root {
@@ -301,20 +301,20 @@
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
-  margin-top: 6px;
+  margin-top: var(--size-2-3);
 }
 
 .smtcmp-rag-minimal-root .smtcmp-rag-progress-summary {
-  margin: 0 0 6px 0;
+  margin: 0 0 var(--size-2-3) 0;
   padding: 0;
-  font-size: 14px;
+  font-size: var(--font-ui-medium);
   color: var(--text-normal);
 }
 
 .smtcmp-rag-progress-folders-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--size-2-3);
 }
 
 .smtcmp-rag-minimal {
@@ -328,7 +328,7 @@
   padding: 0;
   margin: 0;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: var(--font-ui-medium);
 }
 
 .smtcmp-rag-minimal .smtcmp-rag-progress-folder-header:hover {

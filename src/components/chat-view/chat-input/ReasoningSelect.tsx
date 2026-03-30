@@ -149,14 +149,11 @@ const resolveReasoningModelType = (
   model: ChatModel | null,
 ): ReasoningModelType | null => {
   if (!model) return null
+  // 1. Explicit override from model config
   if (model.reasoningType) {
     return model.reasoningType === 'none' ? null : model.reasoningType
   }
-  const detected = detectReasoningTypeFromModelId(model.model)
-  if (detected === 'openai') return 'openai'
-  if (detected === 'gemini') return 'gemini'
-  if (detected === 'anthropic') return 'anthropic'
-  if (detected === 'generic') return 'generic'
+  // 2. Check explicit reasoning/thinking properties on the model object
   if ('reasoning' in model && model.reasoning?.enabled) {
     return 'openai'
   }
@@ -165,6 +162,9 @@ const resolveReasoningModelType = (
     if (model.providerType === 'gemini') return 'gemini'
     return 'generic'
   }
+  // 3. Fall back to name-based detection (only for o-series, gemini, claude)
+  const detected = detectReasoningTypeFromModelId(model.model)
+  if (detected !== 'none') return detected
   return null
 }
 

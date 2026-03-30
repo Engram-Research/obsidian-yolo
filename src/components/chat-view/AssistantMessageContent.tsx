@@ -116,13 +116,13 @@ const AssistantTextRenderer = React.memo(function AssistantTextRenderer({
 
   return (
     <>
-      {blocks.map((block) => {
+      {blocks.map((block, index) => {
         const MarkdownRenderer =
           generationState === 'streaming' ? StreamingMarkdown : ObsidianMarkdown
         const blockKey =
           block.type === 'string' || block.type === 'think'
-            ? `${block.type}-${block.content.slice(0, 64)}`
-            : `${block.type}-${block.filename ?? ''}-${block.startLine ?? ''}-${block.endLine ?? ''}-${block.content.slice(0, 64)}`
+            ? `${block.type}-${index}`
+            : `${block.type}-${block.filename ?? ''}-${block.startLine ?? ''}-${block.endLine ?? ''}-${index}`
 
         return block.type === 'string' ? (
           <div key={blockKey}>

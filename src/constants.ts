@@ -8,13 +8,14 @@ export const PGLITE_DB_PATH = '.smtcmp_vector_db.tar.gz'
 export const PLUGIN_ID = 'obsidian-smart-composer'
 
 // Default model ids (with provider prefix)
-export const DEFAULT_CHAT_MODEL_ID = 'openai/gpt-5'
+export const DEFAULT_CHAT_MODEL_ID = 'anthropic/claude-sonnet-4.6'
 export const DEFAULT_APPLY_MODEL_ID = 'openai/gpt-4.1-mini'
 
 // Recommended model ids (with provider prefix)
 export const RECOMMENDED_MODELS_FOR_CHAT = [
-  'anthropic/claude-sonnet-4.0',
-  'openai/gpt-4.1',
+  'anthropic/claude-sonnet-4.6',
+  'openai/gpt-5.4',
+  'google/gemini-2.5-pro',
 ]
 export const RECOMMENDED_MODELS_FOR_APPLY = ['openai/gpt-4.1-mini']
 export const RECOMMENDED_MODELS_FOR_EMBEDDING = [
@@ -237,25 +238,36 @@ export const DEFAULT_PROVIDERS: readonly LLMProvider[] = [
  * 2. If there's same model id in user's settings, it's data should be overwritten by default model
  */
 export const DEFAULT_CHAT_MODELS: readonly ChatModel[] = [
+  // --- Anthropic ---
   {
     providerType: 'anthropic',
     providerId: PROVIDER_TYPES_INFO.anthropic.defaultProviderId,
-    id: 'anthropic/claude-sonnet-4.0',
-    model: 'claude-sonnet-4-0',
-    enable: false,
+    id: 'anthropic/claude-sonnet-4.6',
+    model: 'claude-sonnet-4-6',
+    enable: true,
+    thinking: { enabled: true, budget_tokens: 8192 },
   },
   {
     providerType: 'anthropic',
     providerId: PROVIDER_TYPES_INFO.anthropic.defaultProviderId,
-    id: 'anthropic/claude-opus-4.1',
-    model: 'claude-opus-4-1',
+    id: 'anthropic/claude-opus-4.6',
+    model: 'claude-opus-4-6',
     enable: false,
+    thinking: { enabled: true, budget_tokens: 8192 },
   },
   {
     providerType: 'anthropic',
     providerId: PROVIDER_TYPES_INFO.anthropic.defaultProviderId,
-    id: 'anthropic/claude-3.7-sonnet',
-    model: 'claude-3-7-sonnet-latest',
+    id: 'anthropic/claude-sonnet-4.5',
+    model: 'claude-sonnet-4-5',
+    enable: false,
+    thinking: { enabled: true, budget_tokens: 8192 },
+  },
+  {
+    providerType: 'anthropic',
+    providerId: PROVIDER_TYPES_INFO.anthropic.defaultProviderId,
+    id: 'anthropic/claude-haiku-4.5',
+    model: 'claude-haiku-4-5',
     enable: false,
   },
   {
@@ -265,33 +277,22 @@ export const DEFAULT_CHAT_MODELS: readonly ChatModel[] = [
     model: 'claude-3-5-sonnet-latest',
     enable: false,
   },
+  // --- OpenAI ---
   {
-    providerType: 'anthropic',
-    providerId: PROVIDER_TYPES_INFO.anthropic.defaultProviderId,
-    id: 'anthropic/claude-3.5-haiku',
-    model: 'claude-3-5-haiku-latest',
+    providerType: 'openai',
+    providerId: PROVIDER_TYPES_INFO.openai.defaultProviderId,
+    id: 'openai/gpt-5.4',
+    model: 'gpt-5.4',
     enable: false,
+    reasoning: { enabled: true, reasoning_effort: 'medium' },
   },
   {
     providerType: 'openai',
     providerId: PROVIDER_TYPES_INFO.openai.defaultProviderId,
-    id: 'openai/gpt-5',
-    model: 'gpt-5',
-    enable: true,
-  },
-  {
-    providerType: 'openai',
-    providerId: PROVIDER_TYPES_INFO.openai.defaultProviderId,
-    id: 'openai/gpt-5-mini',
-    model: 'gpt-5-mini',
+    id: 'openai/gpt-5.4-mini',
+    model: 'gpt-5.4-mini',
     enable: false,
-  },
-  {
-    providerType: 'openai',
-    providerId: PROVIDER_TYPES_INFO.openai.defaultProviderId,
-    id: 'openai/gpt-5-nano',
-    model: 'gpt-5-nano',
-    enable: false,
+    reasoning: { enabled: true, reasoning_effort: 'medium' },
   },
   {
     providerType: 'openai',
@@ -312,20 +313,6 @@ export const DEFAULT_CHAT_MODELS: readonly ChatModel[] = [
     providerId: PROVIDER_TYPES_INFO.openai.defaultProviderId,
     id: 'openai/gpt-4.1-nano',
     model: 'gpt-4.1-nano',
-    enable: true,
-  },
-  {
-    providerType: 'openai',
-    providerId: PROVIDER_TYPES_INFO.openai.defaultProviderId,
-    id: 'openai/gpt-4o',
-    model: 'gpt-4o',
-    enable: false,
-  },
-  {
-    providerType: 'openai',
-    providerId: PROVIDER_TYPES_INFO.openai.defaultProviderId,
-    id: 'openai/gpt-4o-mini',
-    model: 'gpt-4o-mini',
     enable: false,
   },
   {
@@ -334,10 +321,7 @@ export const DEFAULT_CHAT_MODELS: readonly ChatModel[] = [
     id: 'openai/o4-mini',
     model: 'o4-mini',
     enable: false,
-    reasoning: {
-      enabled: true,
-      reasoning_effort: 'medium',
-    },
+    reasoning: { enabled: true, reasoning_effort: 'medium' },
   },
   {
     providerType: 'openai',
@@ -345,32 +329,24 @@ export const DEFAULT_CHAT_MODELS: readonly ChatModel[] = [
     id: 'openai/o3',
     model: 'o3',
     enable: false,
-    reasoning: {
-      enabled: true,
-      reasoning_effort: 'medium',
-    },
+    reasoning: { enabled: true, reasoning_effort: 'medium' },
   },
+  // --- Google Gemini ---
   {
     providerType: 'gemini',
     providerId: PROVIDER_TYPES_INFO.gemini.defaultProviderId,
     id: 'gemini/gemini-2.5-pro',
     model: 'gemini-2.5-pro',
-    enable: false,
-    thinking: {
-      enabled: true,
-      thinking_budget: -1,
-    },
+    enable: true,
+    thinking: { enabled: true, thinking_budget: -1 },
   },
   {
     providerType: 'gemini',
     providerId: PROVIDER_TYPES_INFO.gemini.defaultProviderId,
     id: 'gemini/gemini-2.5-flash',
     model: 'gemini-2.5-flash',
-    enable: false,
-    thinking: {
-      enabled: true,
-      thinking_budget: -1,
-    },
+    enable: true,
+    thinking: { enabled: true, thinking_budget: -1 },
   },
   {
     providerType: 'gemini',
@@ -378,10 +354,7 @@ export const DEFAULT_CHAT_MODELS: readonly ChatModel[] = [
     id: 'gemini/gemini-2.5-flash-lite',
     model: 'gemini-2.5-flash-lite',
     enable: false,
-    thinking: {
-      enabled: true,
-      thinking_budget: -1,
-    },
+    thinking: { enabled: true, thinking_budget: -1 },
   },
   {
     providerType: 'gemini',
@@ -389,21 +362,14 @@ export const DEFAULT_CHAT_MODELS: readonly ChatModel[] = [
     id: 'gemini/gemini-2.0-flash',
     model: 'gemini-2.0-flash',
     enable: false,
-    thinking: {
-      enabled: true,
-      thinking_budget: -1,
-    },
   },
+  // --- DeepSeek ---
   {
-    providerType: 'gemini',
-    providerId: PROVIDER_TYPES_INFO.gemini.defaultProviderId,
-    id: 'gemini/gemini-2.0-flash-lite',
-    model: 'gemini-2.0-flash-lite',
+    providerType: 'deepseek',
+    providerId: PROVIDER_TYPES_INFO.deepseek.defaultProviderId,
+    id: 'deepseek/deepseek-r1',
+    model: 'deepseek-reasoner',
     enable: false,
-    thinking: {
-      enabled: true,
-      thinking_budget: -1,
-    },
   },
   {
     providerType: 'deepseek',
@@ -412,11 +378,48 @@ export const DEFAULT_CHAT_MODELS: readonly ChatModel[] = [
     model: 'deepseek-chat',
     enable: false,
   },
+  // --- Mistral ---
   {
-    providerType: 'deepseek',
-    providerId: PROVIDER_TYPES_INFO.deepseek.defaultProviderId,
-    id: 'deepseek/deepseek-reasoner',
-    model: 'deepseek-reasoner',
+    providerType: 'mistral',
+    providerId: PROVIDER_TYPES_INFO.mistral.defaultProviderId,
+    id: 'mistral/mistral-small-2603',
+    model: 'mistral-small-2603',
+    enable: false,
+  },
+  // --- OpenRouter (open source / other) ---
+  {
+    providerType: 'openrouter',
+    providerId: PROVIDER_TYPES_INFO.openrouter.defaultProviderId,
+    id: 'openrouter/qwen3.5-397b',
+    model: 'qwen/qwen3.5-397b-a17b',
+    enable: false,
+  },
+  {
+    providerType: 'openrouter',
+    providerId: PROVIDER_TYPES_INFO.openrouter.defaultProviderId,
+    id: 'openrouter/llama-4-maverick',
+    model: 'meta-llama/llama-4-maverick',
+    enable: false,
+  },
+  {
+    providerType: 'openrouter',
+    providerId: PROVIDER_TYPES_INFO.openrouter.defaultProviderId,
+    id: 'openrouter/minimax-m2.7',
+    model: 'minimax/minimax-m2.7',
+    enable: false,
+  },
+  {
+    providerType: 'openrouter',
+    providerId: PROVIDER_TYPES_INFO.openrouter.defaultProviderId,
+    id: 'openrouter/kimi-k2.5',
+    model: 'moonshotai/kimi-k2.5',
+    enable: false,
+  },
+  {
+    providerType: 'openrouter',
+    providerId: PROVIDER_TYPES_INFO.openrouter.defaultProviderId,
+    id: 'openrouter/glm-5',
+    model: 'z-ai/glm-5',
     enable: false,
   },
 ]
@@ -457,28 +460,21 @@ type ModelPricing = {
 }
 
 export const OPENAI_PRICES: Record<string, ModelPricing> = {
-  'gpt-5': { input: 1.25, output: 10 },
-  'gpt-5-mini': { input: 0.25, output: 2 },
-  'gpt-5-nano': { input: 0.05, output: 0.4 },
+  'gpt-5.4': { input: 1.25, output: 10 },
+  'gpt-5.4-mini': { input: 0.25, output: 2 },
   'gpt-4.1': { input: 2.0, output: 8.0 },
   'gpt-4.1-mini': { input: 0.4, output: 1.6 },
   'gpt-4.1-nano': { input: 0.1, output: 0.4 },
-  'gpt-4o': { input: 2.5, output: 10 },
-  'gpt-4o-mini': { input: 0.15, output: 0.6 },
   o3: { input: 10, output: 40 },
-  o1: { input: 15, output: 60 },
   'o4-mini': { input: 1.1, output: 4.4 },
-  'o3-mini': { input: 1.1, output: 4.4 },
-  'o1-mini': { input: 1.1, output: 4.4 },
 }
 
 export const ANTHROPIC_PRICES: Record<string, ModelPricing> = {
-  'claude-opus-4-1': { input: 15, output: 75 },
-  'claude-opus-4-0': { input: 15, output: 75 },
-  'claude-sonnet-4-0': { input: 3, output: 15 },
+  'claude-opus-4-6': { input: 15, output: 75 },
+  'claude-sonnet-4-6': { input: 3, output: 15 },
+  'claude-sonnet-4-5': { input: 3, output: 15 },
+  'claude-haiku-4-5': { input: 1, output: 5 },
   'claude-3-5-sonnet-latest': { input: 3, output: 15 },
-  'claude-3-7-sonnet-latest': { input: 3, output: 15 },
-  'claude-3-5-haiku-latest': { input: 1, output: 5 },
 }
 
 // Gemini is currently free for low rate limits

@@ -63,28 +63,41 @@ export function useAutoScroll({
     return getDistanceToBottom() <= NEAR_BOTTOM_THRESHOLD
   }, [getDistanceToBottom])
 
-  const scrollToBottom = useCallback(() => {
-    const scrollContainer = scrollContainerRef.current
-    if (!scrollContainer) {
-      return
-    }
+  const scrollToBottom = useCallback(
+    (options?: { smooth?: boolean }) => {
+      const scrollContainer = scrollContainerRef.current
+      if (!scrollContainer) {
+        return
+      }
 
-    const bottomAnchor = bottomAnchorRef?.current
-    const targetScrollTop = bottomAnchor
-      ? Math.max(
-          0,
-          bottomAnchor.offsetTop +
-            bottomAnchor.offsetHeight -
-            scrollContainer.clientHeight,
-        )
-      : Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight)
+      const bottomAnchor = bottomAnchorRef?.current
+      const targetScrollTop = bottomAnchor
+        ? Math.max(
+            0,
+            bottomAnchor.offsetTop +
+              bottomAnchor.offsetHeight -
+              scrollContainer.clientHeight,
+          )
+        : Math.max(
+            0,
+            scrollContainer.scrollHeight - scrollContainer.clientHeight,
+          )
 
-    if (Math.abs(scrollContainer.scrollTop - targetScrollTop) > 1) {
-      programmaticScrollLockUntilRef.current =
-        Date.now() + PROGRAMMATIC_SCROLL_LOCK_MS
-      scrollContainer.scrollTop = targetScrollTop
-    }
-  }, [bottomAnchorRef, scrollContainerRef])
+      if (Math.abs(scrollContainer.scrollTop - targetScrollTop) > 1) {
+        programmaticScrollLockUntilRef.current =
+          Date.now() + PROGRAMMATIC_SCROLL_LOCK_MS
+        if (options?.smooth) {
+          scrollContainer.scrollTo({
+            top: targetScrollTop,
+            behavior: 'smooth',
+          })
+        } else {
+          scrollContainer.scrollTop = targetScrollTop
+        }
+      }
+    },
+    [bottomAnchorRef, scrollContainerRef],
+  )
 
   const scheduleFollowFrame = useCallback(() => {
     if (followFrameRef.current !== null) {
@@ -319,13 +332,21 @@ export function useAutoScroll({
   }, [requestFollow])
 
   // Forces scroll to bottom regardless of current position
-  const forceScrollToBottom = useCallback(() => {
-    updateAutoFollow(true)
-    requestFollow({ force: true })
-  }, [requestFollow, updateAutoFollow])
+  const forceScrollToBottom = useCallback(
+    (options?: { smooth?: boolean }) => {
+      updateAutoFollow(true)
+      if (options?.smooth) {
+        scrollToBottom({ smooth: true })
+      }
+      requestFollow({ force: true })
+    },
+    [requestFollow, scrollToBottom, updateAutoFollow],
+  )
 
   return {
     autoScrollToBottom,
     forceScrollToBottom,
+    /** `false` when the user has scrolled up away from the bottom */
+    isFollowing: autoFollowState,
   }
 }

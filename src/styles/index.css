@@ -12,5 +12,6 @@
 
 @import './panels/smart-space.css';
 @import './panels/quick-ask.css';
+@import './panels/inline-edit.css';
 
 @import './selection/selection-chat.css';

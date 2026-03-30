@@ -41,7 +41,7 @@ export class AssistantIconPickerModal extends Modal {
 
       return (
         <div className="smtcmp-icon-picker-content">
-          <h2>选择助手图标</h2>
+          <h2>Select assistant icon</h2>
 
           {/* Tab 切换 */}
           <div className="smtcmp-icon-picker-tabs">
@@ -49,7 +49,7 @@ export class AssistantIconPickerModal extends Modal {
               className={`smtcmp-icon-picker-tab ${activeTab === 'lucide' ? 'active' : ''}`}
               onClick={() => setActiveTab('lucide')}
             >
-              图标库
+              Icon library
             </button>
             <button
               className={`smtcmp-icon-picker-tab ${activeTab === 'emoji' ? 'active' : ''}`}
@@ -94,7 +94,7 @@ export class AssistantIconPickerModal extends Modal {
               <div className="smtcmp-icon-picker-custom-emoji">
                 <input
                   type="text"
-                  placeholder="或输入自定义 emoji..."
+                  placeholder="Or enter a custom emoji..."
                   value={customEmoji}
                   onChange={(e) => setCustomEmoji(e.target.value)}
                   maxLength={4}
@@ -107,7 +107,7 @@ export class AssistantIconPickerModal extends Modal {
                       handleSelect({ type: 'emoji', value: customEmoji })
                     }
                   >
-                    确认
+                    Confirm
                   </button>
                 )}
               </div>

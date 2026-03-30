@@ -7,6 +7,15 @@ import React, {
   useState,
 } from 'react'
 
+import {
+  BookOpen,
+  Cpu,
+  type LucideIcon,
+  PenTool,
+  Settings,
+  Sparkles,
+} from 'lucide-react'
+
 import { useLanguage } from '../../contexts/language-context'
 import SmartComposerPlugin from '../../main'
 
@@ -31,6 +40,7 @@ export type SettingsTabId =
 type SettingsTab = {
   id: SettingsTabId
   labelKey: string
+  icon: LucideIcon
   component: FC<SettingsTabsProps>
 }
 
@@ -38,26 +48,31 @@ const SETTINGS_TABS: SettingsTab[] = [
   {
     id: 'models',
     labelKey: 'settings.tabs.models',
+    icon: Cpu,
     component: ModelsTab,
   },
   {
     id: 'agent',
     labelKey: 'settings.tabs.agent',
+    icon: Sparkles,
     component: AgentTab,
   },
   {
     id: 'editor',
     labelKey: 'settings.tabs.editor',
+    icon: PenTool,
     component: EditorTab,
   },
   {
     id: 'knowledge',
     labelKey: 'settings.tabs.knowledge',
+    icon: BookOpen,
     component: KnowledgeTab,
   },
   {
     id: 'others',
     labelKey: 'settings.tabs.others',
+    icon: Settings,
     component: OthersTab,
   },
 ]
@@ -153,22 +168,26 @@ export function SettingsTabs({ app, plugin }: SettingsTabsProps) {
         }
       >
         <div className="smtcmp-settings-tabs-glider" aria-hidden="true" />
-        {SETTINGS_TABS.map((tab, index) => (
-          <button
-            key={tab.id}
-            className={`smtcmp-settings-tab-button ${
-              activeTab === tab.id ? 'is-active' : ''
-            }`}
-            onClick={() => setActiveTab(tab.id)}
-            role="tab"
-            aria-selected={activeTab === tab.id}
-            ref={(element) => {
-              tabRefs.current[index] = element
-            }}
-          >
-            <span className="smtcmp-settings-tab-label">{t(tab.labelKey)}</span>
-          </button>
-        ))}
+        {SETTINGS_TABS.map((tab, index) => {
+          const Icon = tab.icon
+          return (
+            <button
+              key={tab.id}
+              className={`smtcmp-settings-tab-button ${
+                activeTab === tab.id ? 'is-active' : ''
+              }`}
+              onClick={() => setActiveTab(tab.id)}
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              ref={(element) => {
+                tabRefs.current[index] = element
+              }}
+            >
+              <Icon size={14} className="smtcmp-settings-tab-icon" />
+              <span className="smtcmp-settings-tab-label">{t(tab.labelKey)}</span>
+            </button>
+          )
+        })}
       </div>
       <div className="smtcmp-settings-tabs-content">
         <ActiveComponent app={app} plugin={plugin} />

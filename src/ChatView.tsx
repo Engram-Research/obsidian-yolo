@@ -167,4 +167,12 @@ export class ChatView extends ItemView {
   getCurrentConversationModelId(): string | undefined {
     return this.chatRef.current?.getCurrentConversationModelId()
   }
+
+  loadConversation(conversationId: string) {
+    this.chatRef.current?.loadConversation(conversationId)
+  }
+
+  getCurrentConversationId(): string | undefined {
+    return this.chatRef.current?.getCurrentConversationId()
+  }
 }

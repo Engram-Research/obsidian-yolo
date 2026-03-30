@@ -41,7 +41,7 @@
 .smtcmp-chat-header-right {
   display: flex;
   align-items: center;
-  gap: var(--size-4-2);
+  gap: var(--size-4-3);
 }
 
 .smtcmp-chat-header-title {
@@ -204,12 +204,18 @@
   .smtcmp-stop-gen-btn {
     z-index: 1000;
     position: absolute;
-    bottom: 160px;
+    bottom: calc(100% + var(--size-4-2));
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
     gap: var(--size-4-1);
+    animation: smtcmp-stop-btn-flash 2s infinite;
+  }
+
+  @keyframes smtcmp-stop-btn-flash {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
   }
 }
 
@@ -719,21 +725,11 @@
   margin-top: var(--size-4-2);
 }
 
-.smtcmp-composer-hint {
-  margin-top: var(--size-4-2);
-  padding: var(--size-2-3) var(--size-4-2);
-  border-radius: var(--radius-m);
-  background: var(--background-secondary);
-  border: 1px dashed var(--background-modifier-border);
-  color: var(--text-faint);
-  font-size: var(--font-ui-smaller);
-}
-
 .smtcmp-composer-container .setting-item {
   border-top: none;
 }
 
-/* 特殊样式：模型选择区域 */
+/* Primary section: model selection area */
 .smtcmp-composer-section--primary {
   background: transparent !important;
   border: 2px solid var(--interactive-accent);
@@ -750,7 +746,7 @@
   height: 20px;
 }
 
-/* 功能开关区域 */
+/* Toggle switches section */
 .smtcmp-composer-section--toggles .smtcmp-composer-option {
   background: var(--background-primary);
   border: 1px solid var(--background-modifier-border-hover);
@@ -763,21 +759,21 @@
   border-color: var(--background-modifier-border-hover);
 }
 
-/* 高级设置区域 */
+/* Advanced settings section */
 .smtcmp-composer-section--advanced {
   background: transparent !important;
   border-style: dashed;
   opacity: 0.9;
 }
 
-/* 让高级设置标题样式与默认卡片标题完全一致 */
+/* Match advanced settings heading style to default card heading */
 .smtcmp-composer-section--advanced .smtcmp-composer-heading-title::before {
   background: var(--h1-color, var(--text-accent));
   width: 4px;
   height: 18px;
 }
 
-/* 改进开关控件样式 */
+/* Improved toggle control styles */
 .smtcmp-checkbox-container {
   position: relative;
   display: inline-flex;
@@ -819,7 +815,7 @@
   transform: translateX(20px);
 }
 
-/* 优先参考目录样式优化 */
+/* Reference directory hint styles */
 .smtcmp-composer-hint {
   margin-top: var(--size-4-3);
   padding: var(--size-4-3);
@@ -856,6 +852,7 @@
   padding: var(--size-4-1);
   padding-bottom: calc(var(--size-4-1) + 56px);
   margin: calc(var(--size-4-1) * -1);
+  position: relative;
 
   .smtcmp-chat-messages-user {
     display: flex;
@@ -875,6 +872,18 @@
     flex-direction: column;
     gap: var(--size-4-1);
   }
+}
+
+.smtcmp-chat-messages::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to top, var(--background-secondary), transparent);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .smtcmp-chat-bottom-anchor {
@@ -964,14 +973,12 @@
   background: var(--background-modifier-form-field);
   color: var(--text-normal);
   font-family: inherit;
-  padding: 0;
   font-size: var(--font-ui-small);
+  padding: var(--size-2-1);
   outline: none;
   min-height: 80px;
   max-height: 200px;
   overflow-y: auto;
-  font-size: var(--font-ui-small);
-  padding: var(--size-2-1);
 }
 
 @media (hover: hover) {
@@ -1560,4 +1567,35 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
 .smtcmp-agent-mode-warning-confirm:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+/* Mobile-specific adjustments */
+body.is-mobile .smtcmp-chat-header {
+  gap: var(--size-4-1);
+  margin-bottom: var(--size-4-2);
+}
+
+body.is-mobile .smtcmp-chat-header-right {
+  gap: var(--size-4-1);
+}
+
+body.is-mobile .smtcmp-chat-user-input-container {
+  font-size: var(--font-ui-medium);
+}
+
+body.is-mobile .smtcmp-chat-messages {
+  padding-bottom: calc(var(--size-4-1) + 72px + max(var(--safe-area-inset-bottom, 0px), var(--size-4-3)));
+}
+
+body.is-mobile .smtcmp-chat-user-input-controls {
+  flex-wrap: wrap;
+}
+
+body.is-mobile .smtcmp-stop-gen-btn {
+  bottom: calc(100% + var(--size-4-1));
+}
+
+/* Safe area padding for iOS notch devices */
+body.is-mobile .smtcmp-chat-input-wrapper {
+  padding-bottom: max(var(--safe-area-inset-bottom, 0px), var(--size-4-1));
 }

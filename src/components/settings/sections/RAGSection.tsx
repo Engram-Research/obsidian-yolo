@@ -18,6 +18,7 @@ import {
   type ObsidianDropdownOptionGroup,
 } from '../../common/ObsidianDropdown'
 import { ObsidianSetting } from '../../common/ObsidianSetting'
+import { ObsidianSlider } from '../../common/ObsidianSlider'
 import { ObsidianTextInput } from '../../common/ObsidianTextInput'
 import { ObsidianToggle } from '../../common/ObsidianToggle'
 import { FolderSelectionList } from '../inputs/FolderSelectionList'
@@ -723,29 +724,20 @@ export function RAGSection({ app, plugin }: RAGSectionProps) {
                 name={t('settings.rag.minSimilarity')}
                 desc={t('settings.rag.minSimilarityDesc')}
               >
-                <ObsidianTextInput
-                  value={minSimilarityInput}
-                  placeholder="0.0"
+                <ObsidianSlider
+                  value={settings.ragOptions.minSimilarity}
+                  min={0}
+                  max={1}
+                  step={0.05}
                   onChange={(value) => {
-                    setMinSimilarityInput(value)
-                    const minSimilarity = parseFloatInput(value)
-                    if (minSimilarity !== null) {
-                      applySettingsUpdate({
-                        ...settings,
-                        ragOptions: {
-                          ...settings.ragOptions,
-                          minSimilarity,
-                        },
-                      })
-                    }
-                  }}
-                  onBlur={() => {
-                    const minSimilarity = parseFloatInput(minSimilarityInput)
-                    if (minSimilarity === null) {
-                      setMinSimilarityInput(
-                        String(settings.ragOptions.minSimilarity),
-                      )
-                    }
+                    setMinSimilarityInput(String(value))
+                    applySettingsUpdate({
+                      ...settings,
+                      ragOptions: {
+                        ...settings.ragOptions,
+                        minSimilarity: value,
+                      },
+                    })
                   }}
                 />
               </ObsidianSetting>
@@ -754,27 +746,20 @@ export function RAGSection({ app, plugin }: RAGSectionProps) {
                 name={t('settings.rag.limit')}
                 desc={t('settings.rag.limitDesc')}
               >
-                <ObsidianTextInput
-                  value={limitInput}
-                  placeholder="10"
+                <ObsidianSlider
+                  value={settings.ragOptions.limit}
+                  min={1}
+                  max={50}
+                  step={1}
                   onChange={(value) => {
-                    setLimitInput(value)
-                    const limit = parseIntegerInput(value)
-                    if (limit !== null) {
-                      applySettingsUpdate({
-                        ...settings,
-                        ragOptions: {
-                          ...settings.ragOptions,
-                          limit,
-                        },
-                      })
-                    }
-                  }}
-                  onBlur={() => {
-                    const limit = parseIntegerInput(limitInput)
-                    if (limit === null) {
-                      setLimitInput(String(settings.ragOptions.limit))
-                    }
+                    setLimitInput(String(value))
+                    applySettingsUpdate({
+                      ...settings,
+                      ragOptions: {
+                        ...settings.ragOptions,
+                        limit: value,
+                      },
+                    })
                   }}
                 />
               </ObsidianSetting>

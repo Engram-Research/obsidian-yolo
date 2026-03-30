@@ -11,6 +11,7 @@ import {
 import { ObsidianButton } from '../../common/ObsidianButton'
 import { ObsidianDropdown } from '../../common/ObsidianDropdown'
 import { ObsidianSetting } from '../../common/ObsidianSetting'
+import { ObsidianSlider } from '../../common/ObsidianSlider'
 import { ObsidianTextArea } from '../../common/ObsidianTextArea'
 import { ObsidianTextInput } from '../../common/ObsidianTextInput'
 import { ObsidianToggle } from '../../common/ObsidianToggle'
@@ -823,28 +824,18 @@ export function ContinuationSection({ app: _app }: ContinuationSectionProps) {
                 name={t('settings.continuation.tabCompletionTemperature')}
                 desc={t('settings.continuation.tabCompletionTemperatureDesc')}
               >
-                <ObsidianTextInput
-                  type="number"
-                  value={tabNumberInputs.temperature}
+                <ObsidianSlider
+                  value={tabCompletionOptions.temperature}
+                  min={0}
+                  max={2}
+                  step={0.1}
                   onChange={(value) => {
+                    const clamped = Math.min(Math.max(value, 0), 2)
                     setTabNumberInputs((prev) => ({
                       ...prev,
-                      temperature: value,
+                      temperature: String(clamped),
                     }))
-                    const parsed = parseFloatInput(value)
-                    if (parsed === null) return
-                    updateTabCompletionOptions({
-                      temperature: Math.min(Math.max(parsed, 0), 2),
-                    })
-                  }}
-                  onBlur={() => {
-                    const parsed = parseFloatInput(tabNumberInputs.temperature)
-                    if (parsed === null) {
-                      setTabNumberInputs((prev) => ({
-                        ...prev,
-                        temperature: String(tabCompletionOptions.temperature),
-                      }))
-                    }
+                    updateTabCompletionOptions({ temperature: clamped })
                   }}
                 />
               </ObsidianSetting>

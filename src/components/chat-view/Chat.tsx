@@ -1,6 +1,13 @@
 import { EditorView } from '@codemirror/view'
 import { useMutation } from '@tanstack/react-query'
-import { Bot, CircleStop, History, MessageCircle, Plus } from 'lucide-react'
+import {
+  ArrowDown,
+  Bot,
+  CircleStop,
+  History,
+  MessageCircle,
+  Plus,
+} from 'lucide-react'
 import { MarkdownView, Notice, Platform } from 'obsidian'
 import type { TFile, TFolder } from 'obsidian'
 import {
@@ -57,6 +64,8 @@ import { AgentModeWarningModal } from '../modals/AgentModeWarningModal'
 // removed Prompt Templates feature
 
 import { AssistantSelector } from './AssistantSelector'
+import { ChatErrorBlock } from './ChatErrorBlock'
+import { MessageErrorBoundary } from './MessageErrorBoundary'
 import AssistantToolMessageGroupItem from './AssistantToolMessageGroupItem'
 import type { ChatMode } from './chat-input/ChatModeSelect'
 import ChatSettingsButton from './chat-input/ChatSettingsButton'
@@ -214,6 +223,8 @@ export type ChatRef = {
     | ConversationOverrideSettings
     | undefined
   getCurrentConversationModelId: () => string | undefined
+  loadConversation: (conversationId: string) => void
+  getCurrentConversationId: () => string | undefined
 }
 
 export type ChatProps = {
@@ -623,11 +634,12 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
     [chatMessages],
   )
 
-  const { autoScrollToBottom, forceScrollToBottom } = useAutoScroll({
-    scrollContainerRef: chatMessagesRef,
-    bottomAnchorRef,
-    isStreaming: hasStreamingMessages,
-  })
+  const { autoScrollToBottom, forceScrollToBottom, isFollowing } =
+    useAutoScroll({
+      scrollContainerRef: chatMessagesRef,
+      bottomAnchorRef,
+      isStreaming: hasStreamingMessages,
+    })
 
   const { abortActiveStreams, submitChatMutation } = useChatStreamManager({
     setChatMessages,
@@ -1181,7 +1193,7 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
       // Update the chat history to show the new user message
       setChatMessages(inputChatMessages)
       requestAnimationFrame(() => {
-        forceScrollToBottom()
+        forceScrollToBottom({ smooth: true })
       })
 
       const lastMessage = inputChatMessages.at(-1)
@@ -1305,7 +1317,7 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
       })
 
       if (!plan) {
-        throw new Error('当前内容不包含可应用的编辑计划。')
+        throw new Error('Current content does not contain an applicable edit plan.')
       }
 
       const materialized = materializeTextEditPlan({
@@ -1326,7 +1338,7 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
           operationCount: materialized.totalOperations,
           errors: materialized.errors,
         })
-        throw new Error('当前编辑计划未匹配到可修改内容，请重新生成。')
+        throw new Error('Edit plan did not match any modifiable content. Please regenerate.')
       }
 
       const selectionRange = getInlineSelectionRange(
@@ -1340,7 +1352,7 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
         if (materialized.errors.length > 0) {
           const partialMessage = t(
             'quickAsk.editPartialSuccess',
-            '已应用 {appliedCount}/{totalEdits} 个编辑，详情请查看控制台',
+            'Applied {appliedCount}/{totalEdits} edits. See console for details.',
           )
             .replace('{appliedCount}', String(materialized.appliedCount))
             .replace('{totalEdits}', String(materialized.totalOperations))
@@ -1519,6 +1531,19 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
     currentConversationId,
     resolveReasoningLevelForMessages,
   ])
+
+  const handleRetryAfterError = useCallback(() => {
+    // Find the last user message and re-submit the conversation up to and including it
+    const lastUserIndex = chatMessages.findLastIndex(
+      (msg) => msg.role === 'user',
+    )
+    if (lastUserIndex === -1) return
+    const messagesUpToLastUser = chatMessages.slice(0, lastUserIndex + 1)
+    submitChatMutation.reset()
+    void handleUserMessageSubmit({
+      inputChatMessages: messagesUpToLastUser,
+    })
+  }, [chatMessages, submitChatMutation, handleUserMessageSubmit])
 
   useEffect(() => {
     setFocusedMessageId(inputMessage.id)
@@ -1975,6 +2000,12 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
       }
       return conversationModelIdRef.current.get(currentConversationId)
     },
+    loadConversation: (conversationId: string) => {
+      void handleLoadConversation(conversationId)
+    },
+    getCurrentConversationId: () => {
+      return currentConversationId ?? undefined
+    },
   }))
 
   const applyChatModeChange = useCallback(
@@ -2223,10 +2254,11 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
           </div>
         </div>
       )}
-      <div className="smtcmp-chat-messages" ref={chatMessagesRef}>
+      <div className="smtcmp-chat-messages" ref={chatMessagesRef} aria-live="polite">
         {groupedChatMessages.map((messageOrGroup, index) => {
           if (Array.isArray(messageOrGroup)) {
             return (
+              <MessageErrorBoundary key={`eb-${messageOrGroup.at(0)?.id}`}>
               <AssistantToolMessageGroupItem
                 key={messageOrGroup.at(0)?.id}
                 messages={messageOrGroup}
@@ -2248,6 +2280,7 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
                 onDeleteGroup={handleAssistantMessageGroupDelete}
                 onBranchGroup={handleAssistantMessageGroupBranch}
               />
+              </MessageErrorBoundary>
             )
           }
 
@@ -2257,6 +2290,7 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
             reasoningLevel
 
           return (
+            <MessageErrorBoundary key={`eb-${messageOrGroup.id}`}>
             <UserMessageItem
               key={messageOrGroup.id}
               message={messageOrGroup}
@@ -2434,9 +2468,16 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
               currentChatMode={chatMode}
               onSelectChatModeForConversation={handleChatModeChange}
             />
+            </MessageErrorBoundary>
           )
         })}
         <QueryProgress state={queryProgress} />
+        {submitChatMutation.isError && (
+          <ChatErrorBlock
+            message={submitChatMutation.error?.message ?? 'An unknown error occurred'}
+            onRetry={handleRetryAfterError}
+          />
+        )}
         {showContinueResponseButton && (
           <div className="smtcmp-continue-response-button-container">
             <button
@@ -2463,6 +2504,16 @@ const Chat = forwardRef<ChatRef, ChatProps>((props, ref) => {
           className="smtcmp-chat-bottom-anchor"
           aria-hidden="true"
         />
+        {!isFollowing && hasStreamingMessages && (
+          <button
+            type="button"
+            className="smtcmp-scroll-to-bottom-button"
+            onClick={() => forceScrollToBottom({ smooth: true })}
+            aria-label="Scroll to bottom"
+          >
+            <ArrowDown size={16} />
+          </button>
+        )}
       </div>
       {(settings.chatOptions.mentionDisplayMode ?? 'inline') === 'badge' &&
         displayMentionablesForInput.length > 0 && (

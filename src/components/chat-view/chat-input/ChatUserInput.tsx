@@ -920,7 +920,7 @@ const ChatUserInput = forwardRef<ChatUserInputRef, ChatUserInputProps>(
               effectiveSelectedSkills.length === 0 &&
               compact && (
                 <div className="smtcmp-chat-user-input-placeholder">
-                  {t('chat.placeholderCompact', '点击展开编辑...')}
+                  {t('chat.placeholderCompact', 'Click to expand editor...')}
                 </div>
               )}
             {showPlaceholder &&
@@ -931,7 +931,7 @@ const ChatUserInput = forwardRef<ChatUserInputRef, ChatUserInputProps>(
                 <div className="smtcmp-chat-user-input-placeholder">
                   {t(
                     'chat.placeholder',
-                    '输入消息...「@添加标签引用，/选择技能」',
+                    'Type a message... (@mention, /skill)',
                   )}
                 </div>
               )}

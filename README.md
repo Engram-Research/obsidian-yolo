@@ -1,135 +1,70 @@
-<h1 align="center">YOLO</h1>
-<p align="center"><b>You Orchestrate, LLM Operates.</b></p>
+# YOLO (Engram Fork)
 
-<p align="center">
-  Agent-native AI assistant for Obsidian — chat, write, knowledge base, and orchestration, all in one place.
-</p>
+**You Orchestrate, LLM Operates.** Agent-native AI assistant for Obsidian.
 
-<p align="center"><a href="https://github.com/Lapis0x0/obsidian-yolo/stargazers">
-    <img src="https://img.shields.io/github/stars/Lapis0x0/obsidian-yolo?style=flat-square&color=6c5ce7" alt="GitHub Stars">
-  </a>
-  <a href="https://github.com/Lapis0x0/obsidian-yolo/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Lapis0x0/obsidian-yolo?style=flat-square&color=00b894" alt="Latest Release">
-  </a>
-  <a href="https://github.com/Lapis0x0/obsidian-yolo/releases">
-    <img src="https://img.shields.io/github/downloads/Lapis0x0/obsidian-yolo/total?style=flat-square&color=0984e3" alt="Downloads">
-  </a>
-  <a href="https://github.com/Lapis0x0/obsidian-yolo/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/Lapis0x0/obsidian-yolo?style=flat-square&color=636e72" alt="License">
-  </a>
-</p>
-
-<p align="center">
-  <b>English</b> | <a href="./README_zh-CN.md">简体中文</a> | <a href="./README_it.md">Italiano</a>
-</p>
-
-## What's New
-
-- `1.5.2`: The new memory system is now live, allowing YOLO to more naturally remember your preferences, habits, and long-term context across conversations.
-- `1.5.1`: YOLO introduced an all-new Agent mode, turning AI from a chat assistant into something that can call tools, organize steps, and actively help get real work done.
+> Fork of [Lapis0x0/obsidian-yolo](https://github.com/Lapis0x0/obsidian-yolo) (v1.5.2.1), maintained by [Engram Research](https://github.com/Engram-Research) for internal use.
 
 ## Highlights
 
-### 🤖 Agent Mode
+### Agent Mode
 
-YOLO's Agent mode lets LLMs go beyond just "Q&A machines" — they can actually operate on your Vault.
+LLMs go beyond Q&A — they can operate on your vault directly.
 
 | Tool Calling + MCP | Custom Skills |
 |:--:|:--:|
 | ![Agent Tools](./assets/agenttools.gif) | ![Agent Skills](./assets/agentskills.gif) |
-| Freely configure toolchains so Agents can read, write, edit, and organize your files directly | Encapsulate experience and SOPs into reusable skills, invoke with a single sentence — let the Agent work your way |
+| Configure toolchains so Agents can read, write, edit, and organize files | Encapsulate SOPs into reusable skills, invoke with a single sentence |
 
-### 🧠 Knowledge Base Q&A + ✍️ Smart Space & Quick Ask
+### Knowledge Base Q&A + Smart Space + Quick Ask
 
 | Knowledge Base Q&A | Smart Space | Quick Ask |
 |:--:|:--:|:--:|
 | ![RAG Vault](./assets/ragvault.gif) | ![Smart Space](./assets/Smartspace.gif) | ![Quick Ask](./assets/Quickask.gif) |
-| Turn your entire Vault into the AI's knowledge base, powered by RAG to answer with context from your notes instead of generic output | Summon anywhere to freely continue your creative flow with smooth content generation | Trigger with a character (default `@`) to open an inline assistant for Q&A, editing, and continuation, making document editing seamless |
+| Turn your vault into the AI's knowledge base via RAG | Summon anywhere for content generation | Trigger with `@` for inline Q&A, editing, and continuation |
 
 ## Features
 
-Beyond the core capabilities above, YOLO also provides:
-
 | Feature | Description |
 |---------|-------------|
-| 💬 Sidebar Chat | Seamless LLM conversation with context injection, preset prompts, Markdown smart parsing |
-| 🧠 Memory System | Lets YOLO remember preferences, habits, and long-term context for more consistent conversations |
-| 🪡 Cursor Chat | One-click context addition, conversation at your fingertips |
-| ⌨️ Tab Completion | Real-time AI-powered completion for smoother, more natural writing |
-| 🎛️ Multi-Model Support | OpenAI, Claude, Gemini, DeepSeek and other mainstream models, freely switch |
-| 🌍 i18n | Native multi-language support |
-| 🧩 Experimental Features | Learning Mode, sub-Agents, explore personalized workflows |
-
-## Quick Start
-
-1. Open Obsidian Settings → Community Plugins → Browse → Search **"YOLO"**
-2. Install and enable
-3. Configure your API key in plugin settings:
-   - [OpenAI](https://platform.openai.com/api-keys) / [Anthropic](https://console.anthropic.com/settings/keys) / [Gemini](https://aistudio.google.com/apikey) / [Groq](https://console.groq.com/keys)
-4. Open the sidebar to start chatting — or try Quick Ask by typing `@` in the editor
+| Sidebar Chat | LLM conversation with context injection, preset prompts, Markdown parsing |
+| Memory System | Remembers preferences and long-term context across conversations |
+| Cursor Chat | One-click context addition |
+| Tab Completion | Real-time AI-powered completion |
+| Multi-Model Support | OpenAI, Claude, Gemini, DeepSeek, OpenRouter, and others |
+| i18n | Multi-language support |
+| Experimental | Learning Mode, sub-Agents, custom workflows |
 
 ## Installation
 
-### Community Plugin Store (Recommended)
+### Manual Install (from this fork)
 
-See Quick Start above.
+1. Download `main.js`, `manifest.json`, `styles.css` from the [latest release](https://github.com/Engram-Research/obsidian-yolo/releases) (or build from source)
+2. Create folder: `<vault>/.obsidian/plugins/yolo/`
+3. Copy the three files into that folder
+4. Enable the plugin in Obsidian Settings > Community Plugins
 
-### Manual Installation
+### Build from Source
 
-1. Go to [Releases](https://github.com/Lapis0x0/obsidian-yolo/releases) and download the latest `main.js`, `manifest.json`, `styles.css`
-2. Create folder: `<vault>/.obsidian/plugins/obsidian-yolo/`
-3. Copy files to that folder, then enable the plugin in Obsidian Settings
+```bash
+git clone https://github.com/Engram-Research/obsidian-yolo.git
+cd obsidian-yolo
+npm install
+npm run build
+# Output: main.js in repo root
+```
 
-> [!WARNING]
-> YOLO cannot coexist with [Smart Composer](https://github.com/glowingjade/obsidian-smart-composer). Please disable or uninstall Smart Composer before using YOLO.
+> **Warning:** This plugin cannot coexist with [Smart Composer](https://github.com/glowingjade/obsidian-smart-composer). Disable or uninstall Smart Composer before using.
 
-## Roadmap
+## Configuration
 
-- [ ] Better and stronger Vault AI search
-- [ ] Background Agent (long-running task automation)
-- [ ] Cron scheduled tasks
-- [ ] Multi-Agent orchestration
-- [ ] Learning Mode
-- [ ] Better AI whiteboard
-
-## Contributing
-
-All forms of contribution are welcome — bug reports, documentation improvements, feature enhancements.
-
-**Please open an issue first to discuss feasibility and implementation for major features.**
+Configure your API key in plugin settings:
+- [OpenAI](https://platform.openai.com/api-keys) / [Anthropic](https://console.anthropic.com/settings/keys) / [Gemini](https://aistudio.google.com/apikey) / [OpenRouter](https://openrouter.ai/keys)
 
 ## Acknowledgments
 
-Thanks to [Smart Composer](https://github.com/glowingjade/obsidian-smart-composer) for the original work — without them, there would be no YOLO.
-
-Special thanks to [Kilo Code](https://kilo.ai) for their sponsorship. Kilo is an open-source AI coding assistant platform with 500+ AI models, helping developers build and iterate faster.
-
-<p align="center">
-  <a href="https://kilo.ai" target="_blank">
-    <img src="https://img.shields.io/badge/Sponsored_by-Kilo_Code-FF6B6B?style=for-the-badge" alt="Sponsored by Kilo Code" height="30">
-  </a>
-</p>
-
-## Support
-
-If you find YOLO valuable, consider supporting the project:
-
-<p align="center">
-  <a href="https://afdian.com/a/lapis0x0" target="_blank">
-    <img src="https://img.shields.io/badge/爱发电-Support Developer-fd6c9e?style=for-the-badge" alt="爱发电">
-  </a>
-  &nbsp;
-  <a href="https://github.com/Lapis0x0/obsidian-yolo/blob/main/donation-qr.jpg" target="_blank">
-    <img src="https://img.shields.io/badge/WeChat/Alipay-Donation QR-00D924?style=for-the-badge" alt="WeChat/Alipay Donation QR">
-  </a>
-</p>
-
-Development logs are regularly updated on the [blog](https://www.lapis.cafe).
+- [YOLO](https://github.com/Lapis0x0/obsidian-yolo) by Lapis0x0 — the upstream project this fork is based on
+- [Smart Composer](https://github.com/glowingjade/obsidian-smart-composer) by glowingjade — the original foundation
 
 ## License
 
-[MIT License](LICENSE)
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=Lapis0x0/obsidian-yolo&type=Date)](https://star-history.com/#Lapis0x0/obsidian-yolo&Type=Date)
+[MIT License](LICENSE) — Copyright (c) 2026 Lapis0x0, Engram Research

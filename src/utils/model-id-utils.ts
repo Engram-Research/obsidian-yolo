@@ -108,14 +108,17 @@ export function detectReasoningTypeFromModelId(
   // Claude / Anthropic
   if (s.includes('claude')) return 'anthropic'
 
-  // Common OpenAI patterns: gpt*, o1/o3/o4 (including variants like o4mini), gpt5
+  // OpenAI o-series and GPT-5.x support reasoning
+  // GPT-4.x does NOT support reasoning
   if (
-    s.includes('gpt') ||
-    s.includes('o1') ||
-    s.includes('o3') ||
-    s.includes('o4') ||
-    s.includes('gpt5') ||
-    s.includes('gpt-5')
+    /\bo1\b/.test(s) ||
+    /\bo3\b/.test(s) ||
+    /\bo4\b/.test(s) ||
+    s.includes('o1-') ||
+    s.includes('o3-') ||
+    s.includes('o4-') ||
+    s.includes('gpt-5') ||
+    s.includes('gpt5')
   ) {
     return 'openai'
   }

@@ -98,7 +98,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   box-shadow: none !important;
+}
+
+.smtcmp-settings-tab-icon {
+  flex-shrink: 0;
 }
 
 .smtcmp-settings-tab-label {

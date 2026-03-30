@@ -264,6 +264,47 @@ export const smartComposerSettingsSchema = z.object({
       baseDir: 'YOLO',
     }),
 
+  // LightRAG configuration
+  lightRag: z
+    .object({
+      enabled: z.boolean().catch(false),
+      enableAutoStart: z.boolean().catch(false),
+      command: z.string().catch('lightrag-server'),
+      workDir: z.string().catch(''),
+      port: z.number().catch(9621),
+      modelId: z.string().optional(),
+      embeddingModelId: z.string().optional(),
+      queryMode: z
+        .enum(['local', 'global', 'hybrid', 'naive', 'mix'])
+        .catch('hybrid'),
+      summaryLanguage: z.string().catch('English'),
+      chunkSize: z.number().catch(1200),
+      chunkOverlap: z.number().catch(100),
+      maxAsync: z.number().catch(4),
+      entityTypes: z.string().catch(''),
+      useCustomEntityTypes: z.boolean().catch(false),
+      graphViewMode: z.enum(['2d', '3d']).catch('2d'),
+      showCitations: z.boolean().catch(true),
+      customEnv: z.string().catch(''),
+    })
+    .catch({
+      enabled: false,
+      enableAutoStart: false,
+      command: 'lightrag-server',
+      workDir: '',
+      port: 9621,
+      queryMode: 'hybrid' as const,
+      summaryLanguage: 'English',
+      chunkSize: 1200,
+      chunkOverlap: 100,
+      maxAsync: 4,
+      entityTypes: '',
+      useCustomEntityTypes: false,
+      graphViewMode: '2d' as const,
+      showCitations: true,
+      customEnv: '',
+    }),
+
   // Chat options
   chatOptions: z
     .object({
@@ -394,6 +435,20 @@ export const smartComposerSettingsSchema = z.object({
       quickAskContextBeforeChars: z.number().int().min(0).optional(),
       // quick ask context chars after cursor
       quickAskContextAfterChars: z.number().int().min(0).optional(),
+      // Inline edit (Ctrl+K) model id
+      inlineEditModelId: z.string().optional(),
+      // Inline edit custom templates
+      inlineEditTemplates: z
+        .array(
+          z.object({
+            id: z.string(),
+            label: z.string(),
+            instruction: z.string(),
+            category: z.enum(['writing', 'research', 'custom']).default('custom'),
+            enabled: z.boolean().default(true),
+          }),
+        )
+        .optional(),
     })
     .catch({
       continuationModelId:

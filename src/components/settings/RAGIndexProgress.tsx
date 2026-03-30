@@ -27,7 +27,7 @@ export function RAGIndexProgress({
   const noProgressYet = !progress
 
   const formatFolderName = (path: string) => {
-    if (path === '') return '根目录'
+    if (path === '') return 'Root'
     const parts = path.split('/')
     return parts[parts.length - 1]
   }
@@ -59,7 +59,7 @@ export function RAGIndexProgress({
       const info = fp[p]
       const node: TreeNode = {
         path: p,
-        name: p === '' ? '根目录' : formatFolderName(p),
+        name: p === '' ? 'Root' : formatFolderName(p),
         type: 'folder',
         info: {
           completedChunks: info?.completedChunks || 0,
@@ -261,7 +261,7 @@ export function RAGIndexProgress({
       {noProgressYet ? (
         isIndexing ? (
           <div className="smtcmp-rag-progress-folders-list smtcmp-text-faint-small">
-            正在准备索引进度...
+            Preparing index progress...
           </div>
         ) : null
       ) : treeRoots.length > 0 ? (

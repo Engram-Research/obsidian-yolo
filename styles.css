@@ -1,5 +1,43 @@
 /* Settings */
 
+/* Password input with show/hide toggle */
+
+.smtcmp-password-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.smtcmp-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-s);
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+
+.smtcmp-password-toggle:hover {
+  color: var(--text-normal);
+}
+
+/* Shared animation easing curves and timings */
+
+.workspace-leaf-content[data-type="smtcmp-chat-view"] {
+  --smtcmp-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --smtcmp-ease-pop: cubic-bezier(0.16, 1, 0.3, 1);
+  --smtcmp-ease-bounce: cubic-bezier(0.4, 1.2, 0.4, 1);
+  --smtcmp-duration-micro: 120ms;
+  --smtcmp-duration-state: 200ms;
+  --smtcmp-duration-transition: 300ms;
+}
+
 .smtcmp-settings-support-smart-composer {
   border-top: none;
 }
@@ -1358,6 +1396,17 @@
   }
 }
 
+/* Mobile settings adjustments */
+
+body.is-mobile .smtcmp-settings-container {
+  padding: var(--size-4-2);
+}
+
+body.is-mobile .smtcmp-settings-tabs {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 /* Providers and Models Section Styles */
 
 .smtcmp-providers-models-container {
@@ -1590,6 +1639,65 @@
   .setting-item:not(.smtcmp-settings-kv-entry)
   .setting-item-description {
   margin-top: 6px;
+}
+
+/* API Keys Overview */
+
+.smtcmp-api-keys-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1);
+  padding: var(--size-4-3);
+  margin-bottom: var(--size-4-4);
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.smtcmp-api-keys-overview-title {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
+  margin-bottom: var(--size-4-1);
+}
+
+.smtcmp-api-key-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-2-3) var(--size-4-2);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  font-size: var(--font-ui-smaller);
+}
+
+.smtcmp-api-key-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.smtcmp-api-key-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.smtcmp-api-key-status.configured {
+  background: var(--text-success);
+}
+
+.smtcmp-api-key-status.missing {
+  background: var(--text-error);
+}
+
+.smtcmp-api-key-provider {
+  flex: 1;
+  color: var(--text-normal);
+}
+
+.smtcmp-api-key-label {
+  color: var(--text-muted);
+  font-size: var(--font-smallest);
 }
 
 /* MCP Section Styles */
@@ -1896,31 +2004,31 @@
 
 .smtcmp-rag-progress {
   margin-top: 1em;
-  padding: 12px;
+  padding: var(--size-4-3);
   background-color: var(--background-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius-m);
   border: 1px solid var(--background-modifier-border);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .smtcmp-rag-progress .setting-item-heading {
-  margin-bottom: 12px;
-  font-size: 14px;
-  font-weight: 600;
+  margin-bottom: var(--size-4-3);
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
   color: var(--text-normal);
 }
 
 .smtcmp-rag-progress-summary {
-  margin-bottom: 12px;
-  padding-bottom: 12px;
+  margin-bottom: var(--size-4-3);
+  padding-bottom: var(--size-4-3);
   border-bottom: 1px solid var(--background-modifier-border);
 }
 
 .smtcmp-rag-progress-stats {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--size-4-2);
+  font-size: var(--font-ui-small);
   color: var(--text-muted);
 }
 
@@ -1930,9 +2038,9 @@
 
 .smtcmp-rag-progress-file-stats {
   display: flex;
-  gap: 12px;
-  margin-top: 6px;
-  font-size: 12px;
+  gap: var(--size-4-3);
+  margin-top: var(--size-2-3);
+  font-size: var(--font-ui-smaller);
 }
 
 .smtcmp-rag-progress-file-stats .mod-success {
@@ -1948,23 +2056,23 @@
 }
 
 .smtcmp-rag-progress-current {
-  margin-bottom: 12px;
-  padding: 8px;
+  margin-bottom: var(--size-4-3);
+  padding: var(--size-4-2);
   background-color: var(--background-primary);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   border-left: 3px solid var(--interactive-accent);
 }
 
 .smtcmp-rag-progress-current-label {
-  font-size: 11px;
+  font-size: var(--font-smallest);
   color: var(--text-muted);
-  margin-bottom: 4px;
+  margin-bottom: var(--size-4-1);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .smtcmp-rag-progress-current-file {
-  font-size: 13px;
+  font-size: var(--font-ui-small);
   color: var(--text-normal);
   font-family: var(--font-monospace);
   white-space: nowrap;
@@ -1973,29 +2081,29 @@
 }
 
 .smtcmp-rag-progress-folders {
-  margin-top: 12px;
+  margin-top: var(--size-4-3);
 }
 
 .smtcmp-rag-progress-folders-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
+  gap: var(--size-4-3);
 }
 
 .smtcmp-rag-progress-folders-header {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
   color: var(--text-muted);
-  margin-bottom: 8px;
+  margin-bottom: var(--size-4-2);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .smtcmp-rag-progress-folder {
-  margin-bottom: 10px;
-  padding: 10px;
+  margin-bottom: var(--size-4-2);
+  padding: var(--size-4-2);
   background-color: var(--background-primary);
-  border-radius: 8px;
+  border-radius: var(--radius-m);
   border: 1px solid var(--background-modifier-border);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition:
@@ -2006,7 +2114,7 @@
 .smtcmp-rag-progress-folder.is-active {
   background-color: var(--background-primary-alt);
   border-left: 2px solid var(--interactive-accent);
-  padding-left: 6px;
+  padding-left: var(--size-2-3);
 }
 
 .smtcmp-rag-progress-folder:hover {
@@ -2017,7 +2125,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: var(--size-2-3);
 }
 
 .smtcmp-rag-progress-folder-header {
@@ -2033,8 +2141,8 @@
 }
 
 .smtcmp-rag-progress-folder-name {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-medium);
   color: var(--text-normal);
   white-space: nowrap;
   overflow: hidden;
@@ -2043,7 +2151,7 @@
 }
 
 .smtcmp-rag-progress-folder-count {
-  font-size: 11px;
+  font-size: var(--font-smallest);
   color: var(--text-muted);
 }
 
@@ -2072,16 +2180,16 @@
 .smtcmp-rag-progress-bar-text {
   position: absolute;
   top: 50%;
-  right: 8px;
+  right: var(--size-4-2);
   transform: translateY(-50%);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--font-smallest);
+  font-weight: var(--font-semibold);
   color: var(--text-normal);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .smtcmp-rag-progress-folder-files {
-  margin-top: 8px;
+  margin-top: var(--size-4-2);
   padding-left: 14px;
   list-style: disc;
   max-height: 180px;
@@ -2089,7 +2197,7 @@
 }
 
 .smtcmp-rag-progress-folder-files li {
-  font-size: 12px;
+  font-size: var(--font-ui-smaller);
   color: var(--text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -2099,13 +2207,13 @@
 .smtcmp-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: var(--size-2-3);
+  font-size: var(--font-smallest);
   color: var(--text-muted);
   background: var(--background-modifier-hover);
   border: 1px solid var(--background-modifier-border);
   border-radius: 999px;
-  padding: 2px 8px;
+  padding: 2px var(--size-4-2);
 }
 
 @keyframes smtcmp-rag-pulse {
@@ -2144,7 +2252,7 @@
 }
 
 .smtcmp-rag-collapse {
-  margin-top: 8px;
+  margin-top: var(--size-4-2);
   border-top: 1px solid var(--background-modifier-border);
 }
 
@@ -2152,13 +2260,13 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--size-4-2);
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   appearance: none;
-  padding: 8px 0;
+  padding: var(--size-4-2) 0;
   color: var(--text-normal);
   cursor: pointer;
 }
@@ -2175,7 +2283,7 @@
 }
 
 .smtcmp-rag-collapse-title {
-  font-weight: 600;
+  font-weight: var(--font-semibold);
 }
 
 .smtcmp-rag-collapse-spacer {
@@ -2184,11 +2292,11 @@
 
 .smtcmp-rag-collapse-summary {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-ui-smaller);
 }
 
 .smtcmp-rag-collapse-content {
-  padding: 8px 0 0 20px;
+  padding: var(--size-4-2) 0 0 20px;
 }
 
 .smtcmp-rag-minimal-root {
@@ -2196,20 +2304,20 @@
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
-  margin-top: 6px;
+  margin-top: var(--size-2-3);
 }
 
 .smtcmp-rag-minimal-root .smtcmp-rag-progress-summary {
-  margin: 0 0 6px 0;
+  margin: 0 0 var(--size-2-3) 0;
   padding: 0;
-  font-size: 14px;
+  font-size: var(--font-ui-medium);
   color: var(--text-normal);
 }
 
 .smtcmp-rag-progress-folders-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--size-2-3);
 }
 
 .smtcmp-rag-minimal {
@@ -2223,7 +2331,7 @@
   padding: 0;
   margin: 0;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: var(--font-ui-medium);
 }
 
 .smtcmp-rag-minimal .smtcmp-rag-progress-folder-header:hover {
@@ -2318,7 +2426,7 @@
   all: unset;
   display: flex !important;
   align-items: center !important;
-  gap: 4px !important;
+  gap: var(--size-4-1) !important;
   background-color: transparent !important;
   box-shadow: none !important;
   border: 0 !important;
@@ -2357,7 +2465,7 @@
 .smtcmp-assistant-selector-current-icon {
   width: 18px;
   height: 18px;
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2436,13 +2544,13 @@
 .smtcmp-assistant-selector-content
   .smtcmp-assistant-selector-list::-webkit-scrollbar-track {
   background: transparent;
-  margin: 8px 0;
+  margin: var(--size-4-2) 0;
 }
 
 .smtcmp-assistant-selector-content
   .smtcmp-assistant-selector-list::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--text-muted) 30%, transparent);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   border: 2px solid transparent;
   background-clip: padding-box;
 }
@@ -2564,8 +2672,8 @@
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 4px 8px;
-  gap: 8px;
+  padding: var(--size-4-1) var(--size-4-2);
+  gap: var(--size-4-2);
 }
 
 .smtcmp-folder-picker .smtcmp-provider-header:hover {
@@ -2621,7 +2729,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: var(--size-4-4);
 }
 
 .smtcmp-settings-header-row .smtcmp-settings-header {
@@ -2631,26 +2739,26 @@
 .smtcmp-add-assistant-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 4px;
+  gap: var(--size-2-3);
+  padding: var(--size-2-3) var(--size-4-3);
+  border-radius: var(--radius-s);
   background: var(--interactive-accent);
   color: var(--text-on-accent);
   border: none;
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-medium);
   transition: background-color 0.2s ease;
 }
 
 .smtcmp-no-assistants {
-  padding: 24px;
+  padding: var(--size-4-6);
   text-align: center;
   background: var(--background-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius-m);
   border: 1px dashed var(--background-modifier-border);
   color: var(--text-muted);
-  font-size: 15px;
+  font-size: var(--font-ui-small);
 }
 
 .smtcmp-no-assistants-text {
@@ -2662,8 +2770,8 @@
 .smtcmp-assistant-editor {
   background: var(--background-secondary);
   border-radius: var(--radius-m);
-  padding: 16px;
-  margin: 8px 0;
+  padding: var(--size-4-4);
+  margin: var(--size-4-2) 0;
   border: 1px solid var(--background-modifier-border);
 }
 
@@ -2686,8 +2794,8 @@
   100% {
     opacity: 1;
     max-height: 800px;
-    padding-top: 16px;
-    padding-bottom: 16px;
+    padding-top: var(--size-4-4);
+    padding-bottom: var(--size-4-4);
   }
 }
 
@@ -2708,9 +2816,9 @@
 
 .smtcmp-assistant-editor-buttons {
   display: flex;
-  gap: 8px;
+  gap: var(--size-4-2);
   justify-content: flex-end;
-  margin-top: 12px;
+  margin-top: var(--size-4-3);
 }
 
 /* Assistants List */
@@ -2718,8 +2826,8 @@
 .smtcmp-assistants-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 12px;
+  gap: var(--size-4-1);
+  margin-top: var(--size-4-3);
 }
 
 /* Assistant Item */
@@ -2727,8 +2835,8 @@
 .smtcmp-assistant-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--size-4-2);
+  padding: var(--size-4-2) var(--size-4-3);
   background: var(--background-primary);
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-m);
@@ -2816,13 +2924,13 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--size-4-1);
 }
 
 .smtcmp-assistant-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--size-4-2);
 }
 
 .smtcmp-assistant-icon {
@@ -2849,28 +2957,28 @@
 }
 
 .smtcmp-assistant-name {
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: var(--font-medium);
+  font-size: var(--font-ui-medium);
   color: var(--text-normal);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--size-4-2);
   line-height: 1.4;
 }
 
 .smtcmp-assistant-badge {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--font-smallest);
+  font-weight: var(--font-semibold);
   color: var(--interactive-accent);
   background: rgba(var(--interactive-accent-rgb), 0.1);
-  padding: 2px 8px;
+  padding: 2px var(--size-4-2);
   border-radius: var(--radius-s);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .smtcmp-assistant-description {
-  font-size: 12px;
+  font-size: var(--font-ui-smaller);
   color: var(--text-muted);
   line-height: 1.4;
   overflow: hidden;
@@ -2883,13 +2991,13 @@
 .smtcmp-assistant-controls {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--size-4-1);
   flex-shrink: 0;
   margin-left: auto;
 }
 
 .smtcmp-assistant-controls button {
-  padding: 6px;
+  padding: var(--size-2-3);
   min-width: unset;
   height: auto;
 }
@@ -2911,7 +3019,7 @@
 /* Editor specific styles */
 
 .smtcmp-assistant-editor .setting-item {
-  margin-bottom: 12px;
+  margin-bottom: var(--size-4-3);
 }
 
 .smtcmp-assistant-editor .setting-item:first-child {
@@ -2931,7 +3039,7 @@
 .smtcmp-icon-picker-content h2 {
   margin: 0 0 var(--size-4-4) 0;
   font-size: var(--font-ui-medium);
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   color: var(--text-normal);
 }
 
@@ -2949,7 +3057,7 @@
   border-bottom: 2px solid transparent;
   color: var(--text-muted);
   font-size: var(--font-ui-small);
-  font-weight: 500;
+  font-weight: var(--font-medium);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -3037,7 +3145,7 @@
   border: none;
   border-radius: var(--radius-s);
   cursor: pointer;
-  font-weight: 500;
+  font-weight: var(--font-medium);
   transition: all 0.2s ease;
 }
 
@@ -3195,7 +3303,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   box-shadow: none !important;
+}
+
+.smtcmp-settings-tab-icon {
+  flex-shrink: 0;
 }
 
 .smtcmp-settings-tab-label {
@@ -4311,7 +4424,7 @@
 .smtcmp-chat-header-right {
   display: flex;
   align-items: center;
-  gap: var(--size-4-2);
+  gap: var(--size-4-3);
 }
 
 .smtcmp-chat-header-title {
@@ -4474,12 +4587,18 @@
   .smtcmp-stop-gen-btn {
     z-index: 1000;
     position: absolute;
-    bottom: 160px;
+    bottom: calc(100% + var(--size-4-2));
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
     gap: var(--size-4-1);
+    animation: smtcmp-stop-btn-flash 2s infinite;
+  }
+
+  @keyframes smtcmp-stop-btn-flash {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
   }
 }
 
@@ -4993,21 +5112,11 @@
   margin-top: var(--size-4-2);
 }
 
-.smtcmp-composer-hint {
-  margin-top: var(--size-4-2);
-  padding: var(--size-2-3) var(--size-4-2);
-  border-radius: var(--radius-m);
-  background: var(--background-secondary);
-  border: 1px dashed var(--background-modifier-border);
-  color: var(--text-faint);
-  font-size: var(--font-ui-smaller);
-}
-
 .smtcmp-composer-container .setting-item {
   border-top: none;
 }
 
-/* 特殊样式：模型选择区域 */
+/* Primary section: model selection area */
 
 .smtcmp-composer-section--primary {
   background: transparent !important;
@@ -5025,7 +5134,7 @@
   height: 20px;
 }
 
-/* 功能开关区域 */
+/* Toggle switches section */
 
 .smtcmp-composer-section--toggles .smtcmp-composer-option {
   background: var(--background-primary);
@@ -5039,7 +5148,7 @@
   border-color: var(--background-modifier-border-hover);
 }
 
-/* 高级设置区域 */
+/* Advanced settings section */
 
 .smtcmp-composer-section--advanced {
   background: transparent !important;
@@ -5047,7 +5156,7 @@
   opacity: 0.9;
 }
 
-/* 让高级设置标题样式与默认卡片标题完全一致 */
+/* Match advanced settings heading style to default card heading */
 
 .smtcmp-composer-section--advanced .smtcmp-composer-heading-title::before {
   background: var(--h1-color, var(--text-accent));
@@ -5055,7 +5164,7 @@
   height: 18px;
 }
 
-/* 改进开关控件样式 */
+/* Improved toggle control styles */
 
 .smtcmp-checkbox-container {
   position: relative;
@@ -5098,7 +5207,7 @@
   transform: translateX(20px);
 }
 
-/* 优先参考目录样式优化 */
+/* Reference directory hint styles */
 
 .smtcmp-composer-hint {
   margin-top: var(--size-4-3);
@@ -5136,6 +5245,7 @@
   padding: var(--size-4-1);
   padding-bottom: calc(var(--size-4-1) + 56px);
   margin: calc(var(--size-4-1) * -1);
+  position: relative;
 
   .smtcmp-chat-messages-user {
     display: flex;
@@ -5155,6 +5265,18 @@
     flex-direction: column;
     gap: var(--size-4-1);
   }
+}
+
+.smtcmp-chat-messages::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to top, var(--background-secondary), transparent);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .smtcmp-chat-bottom-anchor {
@@ -5244,14 +5366,12 @@
   background: var(--background-modifier-form-field);
   color: var(--text-normal);
   font-family: inherit;
-  padding: 0;
   font-size: var(--font-ui-small);
+  padding: var(--size-2-1);
   outline: none;
   min-height: 80px;
   max-height: 200px;
   overflow-y: auto;
-  font-size: var(--font-ui-small);
-  padding: var(--size-2-1);
 }
 
 @media (hover: hover) {
@@ -5851,7 +5971,40 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
   cursor: not-allowed;
 }
 
-/* OpenAI-Style Thinking Loader - OpenAI 风格思考动画 */
+/* Mobile-specific adjustments */
+
+body.is-mobile .smtcmp-chat-header {
+  gap: var(--size-4-1);
+  margin-bottom: var(--size-4-2);
+}
+
+body.is-mobile .smtcmp-chat-header-right {
+  gap: var(--size-4-1);
+}
+
+body.is-mobile .smtcmp-chat-user-input-container {
+  font-size: var(--font-ui-medium);
+}
+
+body.is-mobile .smtcmp-chat-messages {
+  padding-bottom: calc(var(--size-4-1) + 72px + max(var(--safe-area-inset-bottom, 0px), var(--size-4-3)));
+}
+
+body.is-mobile .smtcmp-chat-user-input-controls {
+  flex-wrap: wrap;
+}
+
+body.is-mobile .smtcmp-stop-gen-btn {
+  bottom: calc(100% + var(--size-4-1));
+}
+
+/* Safe area padding for iOS notch devices */
+
+body.is-mobile .smtcmp-chat-input-wrapper {
+  padding-bottom: max(var(--safe-area-inset-bottom, 0px), var(--size-4-1));
+}
+
+/* OpenAI-Style Thinking Loader */
 
 .smtcmp-thinking-loader {
   display: inline-flex;
@@ -5859,7 +6012,7 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
   gap: 6px;
 }
 
-/* 内联思考指示器 - 在编辑器中显示 */
+/* Inline thinking indicator - shown in editor */
 
 .smtcmp-thinking-indicator-inline {
   display: inline-flex;
@@ -5869,7 +6022,7 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
   line-height: 1;
 }
 
-/* 旋转的 Sparkles 图标 */
+/* Spinning Sparkles icon */
 
 .smtcmp-thinking-icon {
   position: relative;
@@ -5899,7 +6052,7 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
   }
 }
 
-/* 高光流动的文字 */
+/* Shimmer text effect */
 
 .smtcmp-thinking-text {
   font-size: var(--font-ui-medium);
@@ -5982,7 +6135,7 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
   }
 }
 
-/* 保留旧的 dot-loader 作为后备 */
+/* Legacy dot-loader as fallback */
 
 .smtcmp-dot-loader {
   display: inline-block;
@@ -6406,7 +6559,7 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
   background: var(--background-modifier-hover);
 }
 
-/* 视图切换标签页样式 - 手风琴展开效果 */
+/* View toggle tabs - accordion expand effect */
 
 .smtcmp-view-toggle {
   display: inline-flex;
@@ -6896,15 +7049,223 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
   width: var(--size-4-4);
 }
 
+/* ── Message content — ported from Copilot ── */
+
+.smtcmp-message-content {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+/* Paragraphs: remove default browser margins for tighter spacing */
+
+.smtcmp-message-content p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Tables */
+
+.smtcmp-message-content table {
+  border-collapse: collapse;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.smtcmp-message-content td,
+.smtcmp-message-content th {
+  padding: var(--size-2-2) var(--size-4-2);
+  border: var(--table-border-width) solid var(--table-border-color);
+}
+
+.smtcmp-message-content th {
+  font-weight: var(--table-header-weight);
+  background-color: var(--table-header-background);
+}
+
+/* Inline code */
+
+.smtcmp-message-content code {
+  background-color: var(--code-background);
+  padding: 2px 4px;
+  border-radius: 3px;
+  color: var(--code-normal);
+}
+
+/* Lists */
+
+.smtcmp-message-content ol,
+.smtcmp-message-content ul {
+  padding-left: 20px;
+  margin: 10px;
+}
+
+/* ── Code block copy button on hover ── */
+
+.smtcmp-message-content pre {
+  position: relative;
+  background-color: var(--background-primary-alt);
+  border-radius: 4px;
+  padding: 10px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.smtcmp-message-content pre code {
+  background-color: transparent;
+  padding: 0;
+  color: var(--code-normal);
+  line-height: 1.5;
+  display: block;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.smtcmp-message-content pre .copy-code-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 4px 8px;
+  color: var(--text-muted);
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 0 4px 0 4px;
+  font-size: 0.8em;
+  opacity: 0;
+  transition: all 0.1s ease;
+}
+
+.smtcmp-message-content pre:hover .copy-code-button {
+  opacity: 1;
+}
+
+.smtcmp-message-content pre .copy-code-button:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* ── Tool call shimmer animation ── */
+
+.smtcmp-toolcall-container.is-executing {
+  background: linear-gradient(
+    90deg,
+    var(--background-secondary) 0%,
+    var(--background-primary-alt) 50%,
+    var(--background-secondary) 100%
+  );
+  background-size: 200% 100%;
+  animation: smtcmp-tool-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes smtcmp-tool-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ── Scroll-to-bottom floating button ── */
+
+.smtcmp-scroll-to-bottom-button {
+  position: sticky;
+  bottom: 8px;
+  float: right;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.smtcmp-scroll-to-bottom-button:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* ── Message error boundary ── */
+
+.smtcmp-message-error-boundary {
+  padding: var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.smtcmp-message-error-boundary button {
+  font-size: var(--font-ui-smaller);
+  padding: var(--size-2-1) var(--size-4-2);
+  cursor: pointer;
+}
+
+/* ── Inline chat error block ── */
+
+.smtcmp-chat-error-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3);
+  margin: var(--size-4-2) 0;
+  background: color-mix(in srgb, var(--text-error) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-error) 20%, transparent);
+  border-radius: var(--radius-m);
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+}
+
+.smtcmp-chat-error-block-message {
+  word-break: break-word;
+}
+
+.smtcmp-chat-error-block-retry {
+  align-self: flex-start;
+  padding: var(--size-2-3) var(--size-4-2);
+  font-size: var(--font-ui-smaller);
+  border-radius: var(--radius-s);
+  border: 1px solid color-mix(in srgb, var(--text-error) 30%, transparent);
+  background: transparent;
+  color: var(--text-error);
+  cursor: pointer;
+}
+
+.smtcmp-chat-error-block-retry:hover {
+  background: color-mix(in srgb, var(--text-error) 12%, transparent);
+}
+
+/* ── Reduced-motion: disable chat animations ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .smtcmp-thinking-icon-svg,
+  .smtcmp-thinking-text,
+  .smtcmp-dot-loader-minimal span,
+  .smtcmp-dot-loader::after,
+  .smtcmp-toolcall-container.is-executing {
+    animation: none !important;
+  }
+}
+
 /**
  * ChatUserInput
  */
 
 .smtcmp-lexical-content-editable-root .mention {
-  background-color: var(--tag-background);
-  color: var(--tag-color);
-  padding: var(--size-2-1) calc(var(--size-2-1));
-  border-radius: var(--radius-s);
   background-color: var(--tag-background);
   color: var(--tag-color);
   padding: 0 calc(var(--size-2-1));
@@ -6941,19 +7302,18 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
   box-shadow: var(--shadow-s);
   border-radius: var(--radius-m);
   border: 1px solid var(--background-modifier-border);
-  overflow: hidden;
+  overflow: visible;
 }
 
-.smtcmp-popover ul {
-  padding: 0;
+/* List containers — both <ul> and Radix RadioGroup divs */
+
+.smtcmp-popover ul,
+.smtcmp-popover .smtcmp-model-select-list {
+  padding: var(--size-4-1) 0;
   list-style: none;
   margin: 0;
-  max-height: 200px;
-  overflow-y: scroll;
-}
-
-.smtcmp-popover ul {
-  padding: var(--size-4-1) 0;
+  max-height: min(400px, 60vh);
+  overflow-y: auto;
 }
 
 .smtcmp-popover .smtcmp-popover-group-label {
@@ -6975,67 +7335,46 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
   margin: var(--size-2-1) 8px;
 }
 
-/* Final override: Make model items indent to align with group label text */
+/* Base item styling — applies to both <li> and Radix .smtcmp-popover-item divs */
 
-.smtcmp-popover .smtcmp-model-select-list > .smtcmp-popover-item {
-  padding-left: calc(var(--size-4-2) + 8px);
-}
-
-.smtcmp-popover ul li {
-  margin: 0;
-  min-width: 180px;
-  font-size: var(--font-ui-smaller);
-  outline: none;
-  cursor: pointer;
-  border-radius: 0;
-  text-align: left;
-  justify-content: flex-start;
-}
-
-.smtcmp-popover ul li.selected {
-  background: var(--background-modifier-hover);
-}
-
-.smtcmp-popover li {
-  z-index: 1000;
-  max-height: 300px;
-  overflow-y: auto;
-  background-color: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
-  margin: 0 8px 0 8px;
+.smtcmp-popover li,
+.smtcmp-popover .smtcmp-popover-item {
+  margin: 0 var(--size-2-3);
   padding: var(--size-2-3) var(--size-4-2);
   color: var(--text-normal);
   cursor: pointer;
   line-height: var(--line-height-tight);
   font-size: var(--font-ui-smaller);
   display: flex;
-  align-content: center;
+  align-items: center;
   flex-direction: row;
   flex-shrink: 0;
-  background-color: var(--background-primary);
-  border-radius: 8px;
+  background: transparent;
+  border-radius: var(--radius-s);
   border: 0;
-  min-height: 20px;
-  align-items: center;
+  min-height: 28px;
+  min-width: 180px;
   gap: var(--size-4-1);
-  align-items: start;
+  outline: none;
+  text-align: left;
+  justify-content: flex-start;
 }
 
-/* Must come after the generic li padding shorthand above */
+.smtcmp-popover li.selected,
+.smtcmp-popover .smtcmp-popover-item[data-state='checked'] {
+  background: var(--background-modifier-hover);
+}
+
+/* Make model items indent to align with group label text */
 
 .smtcmp-popover .smtcmp-model-select-list > .smtcmp-popover-item {
   padding-left: calc(var(--size-4-2) + 8px);
 }
 
-.smtcmp-popover li.active {
-  display: flex;
-  width: 20px;
-  height: 20px;
-  background-size: contain;
-}
-
-.smtcmp-popover li:hover {
-  background-color: var(--background-modifier-hover);
+.smtcmp-popover li.active,
+.smtcmp-popover .smtcmp-popover-item[data-highlighted] {
+  background: var(--background-modifier-active-hover);
+  border-radius: var(--radius-s);
 }
 
 .smtcmp-popover-item-icon {
@@ -7052,9 +7391,9 @@ button.smtcmp-chat-user-input-file-badge-delete:focus-visible,
   min-width: fit-content;
 }
 
-.smtcmp-popover li:hover {
+.smtcmp-popover li:hover,
+.smtcmp-popover .smtcmp-popover-item:hover {
   background-color: var(--background-modifier-hover);
-  cursor: pointer;
 }
 
 .smtcmp-popover li .smtcmp-chat-list-dropdown-item-icon {
@@ -8271,7 +8610,8 @@ button.smtcmp-chat-list-dropdown-archive-toggle:focus-visible
   .smtcmp-plan-preview-panel--streaming.is-exiting
     .smtcmp-plan-streaming-preview-body,
   .smtcmp-plan-preview-panel--resolved.is-entering,
-  .smtcmp-plan-streaming-preview-line {
+  .smtcmp-plan-streaming-preview-line,
+  .smtcmp-toolcall-container.is-executing {
     animation: none !important;
     transition: none !important;
   }
@@ -10194,7 +10534,7 @@ button.smtcmp-chat-input-model-select {
   pointer-events: auto;
   background: var(--background-primary);
   border: 1px solid var(--background-modifier-border);
-  border-radius: 8px;
+  border-radius: var(--radius-m);
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.18),
     0 1px 0 color-mix(in srgb, white 2%, transparent);
@@ -10219,9 +10559,9 @@ button.smtcmp-chat-input-model-select {
 .smtcmp-quick-ask-input-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--size-2-3);
   padding: 2px 32px 0 6px;
-  margin-top: 4px;
+  margin-top: var(--size-4-1);
   background: transparent;
   border-bottom: none;
   position: relative;
@@ -10233,11 +10573,11 @@ button.smtcmp-chat-input-model-select {
   all: unset;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 10px;
+  gap: var(--size-4-1);
+  padding: var(--size-2-3) var(--size-4-2);
   background: transparent !important;
   border: none !important;
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   box-shadow: none !important;
   appearance: none;
   -webkit-appearance: none;
@@ -10289,13 +10629,13 @@ button.smtcmp-chat-input-model-select {
   display: inline-flex;
   align-items: center;
   gap: 0px;
-  padding: 6px 10px;
+  padding: var(--size-2-3) var(--size-4-2);
   min-height: 28px;
   min-width: 0;
   max-width: 220px;
   flex-shrink: 1;
   border: none !important;
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   background: transparent !important;
   box-shadow: none !important;
   color: var(--text-muted);
@@ -10381,14 +10721,14 @@ button.smtcmp-chat-input-model-select {
 .smtcmp-quick-ask-toolbar .smtcmp-quick-ask-mode-select .smtcmp-mode-select {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 10px;
+  gap: var(--size-4-1);
+  padding: var(--size-2-3) var(--size-4-2);
   min-height: 28px;
   min-width: 0;
   max-width: 180px;
   flex-shrink: 1;
   border: none !important;
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   background: transparent !important;
   box-shadow: none !important;
   color: var(--text-muted);
@@ -10449,8 +10789,8 @@ button.smtcmp-chat-input-model-select {
 .smtcmp-mode-select-item {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  padding: 6px 10px !important;
+  gap: var(--size-2-3);
+  padding: var(--size-2-3) var(--size-4-2) !important;
 }
 
 .smtcmp-mode-select-item__icon {
@@ -10473,13 +10813,13 @@ button.smtcmp-chat-input-model-select {
 }
 
 .smtcmp-mode-select-item__label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
   color: var(--text-normal);
 }
 
 .smtcmp-mode-select-item__desc {
-  font-size: 11px;
+  font-size: var(--font-smallest);
   color: var(--text-muted);
   line-height: 1.3;
 }
@@ -10502,7 +10842,7 @@ button.smtcmp-chat-input-model-select {
   background: color-mix(in srgb, var(--background-primary) 96%, transparent);
   border: 1px solid
     color-mix(in srgb, var(--background-modifier-border) 84%, transparent);
-  border-radius: 8px;
+  border-radius: var(--radius-m);
   box-shadow:
     0 10px 24px rgba(0, 0, 0, 0.24),
     0 1px 0 color-mix(in srgb, white 2%, transparent);
@@ -10514,17 +10854,17 @@ button.smtcmp-chat-input-model-select {
 .smtcmp-quick-ask-assistant-menu {
   display: flex;
   flex-direction: column;
-  padding: 6px 0;
+  padding: var(--size-2-3) 0;
 }
 
 .smtcmp-quick-ask-assistant-menu.compact {
-  padding: 4px 0;
+  padding: var(--size-4-1) 0;
 }
 
 .smtcmp-quick-ask-assistant-menu-title {
-  padding: 6px 12px;
+  padding: var(--size-2-3) var(--size-4-3);
   font-size: var(--font-ui-smaller);
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   color: var(--text-muted);
   user-select: none;
 }
@@ -10541,14 +10881,14 @@ button.smtcmp-chat-input-model-select {
 .smtcmp-quick-ask-assistant-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: var(--size-4-2);
+  padding: var(--size-2-3) var(--size-4-3);
   cursor: pointer;
   transition: background 0.1s ease;
 }
 
 .smtcmp-quick-ask-assistant-menu.compact .smtcmp-quick-ask-assistant-item {
-  padding: 5px 10px;
+  padding: var(--size-4-1) var(--size-4-2);
 }
 
 .smtcmp-quick-ask-assistant-item:hover,
@@ -10580,7 +10920,7 @@ button.smtcmp-chat-input-model-select {
 
 .smtcmp-quick-ask-assistant-item-name {
   font-size: var(--font-ui-small);
-  font-weight: 500;
+  font-weight: var(--font-medium);
   color: var(--text-normal);
 }
 
@@ -10602,11 +10942,11 @@ button.smtcmp-chat-input-model-select {
 }
 
 .smtcmp-quick-ask-assistant-menu-hint {
-  padding: 6px 12px;
+  padding: var(--size-2-3) var(--size-4-3);
   font-size: var(--font-ui-smaller);
   color: var(--text-faint);
   border-top: 1px solid var(--background-modifier-border);
-  margin-top: 4px;
+  margin-top: var(--size-4-1);
 }
 
 /* Input field */
@@ -10678,7 +11018,7 @@ button.smtcmp-chat-input-model-select {
   bottom: 2px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--size-2-3);
   color: color-mix(in srgb, var(--text-muted) 88%, transparent);
   font-size: var(--font-ui-smaller);
   line-height: 1.2;
@@ -10721,7 +11061,7 @@ button.smtcmp-chat-input-model-select {
   padding: 0;
   background: transparent !important;
   border: none !important;
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   box-shadow: none !important;
   cursor: pointer;
   color: color-mix(in srgb, var(--text-normal) 82%, transparent);
@@ -10749,7 +11089,7 @@ button.smtcmp-chat-input-model-select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0px 8px 6px;
+  padding: 0px var(--size-4-2) var(--size-2-3);
   border-top: none;
   background: color-mix(in srgb, var(--background-primary) 96%, transparent);
   border-bottom-left-radius: inherit;
@@ -10760,7 +11100,7 @@ button.smtcmp-chat-input-model-select {
 .smtcmp-quick-ask-panel.is-resized-empty .smtcmp-quick-ask-input-row {
   flex: 1 1 auto;
   align-items: stretch;
-  margin-top: 6px;
+  margin-top: var(--size-2-3);
 }
 
 .smtcmp-quick-ask-panel.is-resized-empty .smtcmp-quick-ask-toolbar {
@@ -10789,7 +11129,7 @@ button.smtcmp-chat-input-model-select {
 .smtcmp-quick-ask-toolbar-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--size-2-3);
   flex-shrink: 0;
 }
 
@@ -10804,7 +11144,7 @@ button.smtcmp-chat-input-model-select {
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   cursor: pointer;
   color: color-mix(in srgb, var(--text-normal) 82%, transparent);
   transition: all 0.15s ease;
@@ -10842,7 +11182,7 @@ button.smtcmp-chat-input-model-select {
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   cursor: pointer;
   color: color-mix(in srgb, var(--text-normal) 82%, transparent);
   transition: all 0.15s ease;
@@ -10888,10 +11228,10 @@ button.smtcmp-chat-input-model-select {
 .smtcmp-quick-ask-chat-area {
   flex: 1;
   overflow-y: auto;
-  padding: calc(var(--smtcmp-quick-ask-message-top-safe-area) + 12px) 12px 12px;
+  padding: calc(var(--smtcmp-quick-ask-message-top-safe-area) + var(--size-4-3)) var(--size-4-3) var(--size-4-3);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--size-4-2);
   border-top: 1px solid var(--background-modifier-border);
   max-height: 300px;
   order: 1;
@@ -11059,14 +11399,14 @@ button.smtcmp-chat-input-model-select {
 }
 
 .smtcmp-quick-ask-assistant-block + .smtcmp-quick-ask-assistant-block {
-  margin-top: 8px;
+  margin-top: var(--size-4-2);
 }
 
 .smtcmp-quick-ask-assistant-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--size-2-3);
+  margin-top: var(--size-4-2);
 }
 
 .smtcmp-quick-ask-assistant-message .markdown-rendered p {
@@ -11079,7 +11419,7 @@ button.smtcmp-chat-input-model-select {
 
 .smtcmp-quick-ask-assistant-message .markdown-rendered pre {
   margin: 0.5em 0;
-  padding: 8px;
+  padding: var(--size-4-2);
   border-radius: var(--radius-s);
   overflow-x: auto;
 }
@@ -11243,6 +11583,208 @@ body.smtcmp-quick-ask-global-interaction * {
 .smtcmp-simple-select-wrapper > .smtcmp-simple-select__trigger {
   width: 100%;
   max-width: 100%;
+}
+
+/* ============================================
+   Inline Edit Popup (Ctrl+K)
+   ============================================ */
+
+/* Overlay root */
+
+.smtcmp-inline-edit-overlay-host {
+  position: relative;
+}
+
+.smtcmp-inline-edit-overlay-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.smtcmp-inline-edit-overlay {
+  position: absolute;
+  pointer-events: auto;
+  z-index: 11;
+  animation: smtcmp-inline-edit-enter 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes smtcmp-inline-edit-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Popup container */
+
+.smtcmp-inline-edit-popup {
+  width: 340px;
+  background: var(--background-primary);
+  border: 1px solid
+    color-mix(in srgb, var(--interactive-accent) 30%, transparent);
+  border-radius: var(--radius-m);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--interactive-accent) 8%, transparent),
+    0 8px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* Input row */
+
+.smtcmp-inline-edit-input-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.smtcmp-inline-edit-input {
+  flex: 1;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  padding: 4px 6px;
+  min-width: 0;
+}
+
+.smtcmp-inline-edit-input::placeholder {
+  color: var(--text-faint);
+}
+
+.smtcmp-inline-edit-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-s);
+  border: none !important;
+  background: var(--interactive-accent) !important;
+  color: var(--text-on-accent) !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+
+.smtcmp-inline-edit-submit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.smtcmp-inline-edit-submit:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+/* Stream preview */
+
+.smtcmp-inline-edit-preview {
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.smtcmp-inline-edit-preview-text {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+/* Templates section */
+
+.smtcmp-inline-edit-templates {
+  padding: 6px;
+}
+
+/* Category tabs */
+
+.smtcmp-inline-edit-category-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 2px 6px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  margin-bottom: 6px;
+}
+
+.smtcmp-inline-edit-category-tab {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  padding: 3px 8px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.smtcmp-inline-edit-category-tab:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover) !important;
+}
+
+.smtcmp-inline-edit-category-tab.active {
+  color: var(--interactive-accent);
+  background: color-mix(
+    in srgb,
+    var(--interactive-accent) 12%,
+    transparent
+  ) !important;
+}
+
+/* Template buttons */
+
+.smtcmp-inline-edit-template-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.smtcmp-inline-edit-template-btn {
+  border: 1px solid var(--background-modifier-border) !important;
+  background: var(--background-primary) !important;
+  box-shadow: none !important;
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  white-space: nowrap;
+}
+
+.smtcmp-inline-edit-template-btn:hover {
+  background: color-mix(
+    in srgb,
+    var(--interactive-accent) 10%,
+    transparent
+  ) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--interactive-accent) 40%,
+    transparent
+  ) !important;
+}
+
+.smtcmp-inline-edit-template-btn:active {
+  transform: scale(0.97);
 }
 
 /* ============================================

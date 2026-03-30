@@ -282,6 +282,7 @@ function ProviderFormComponent({
           onChange={(value: string) =>
             setFormData((prev) => ({ ...prev, apiKey: value }))
           }
+          password
         />
       </ObsidianSetting>
 

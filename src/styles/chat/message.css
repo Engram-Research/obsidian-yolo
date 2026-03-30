@@ -1,11 +1,11 @@
-/* OpenAI-Style Thinking Loader - OpenAI 风格思考动画 */
+/* OpenAI-Style Thinking Loader */
 .smtcmp-thinking-loader {
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
-/* 内联思考指示器 - 在编辑器中显示 */
+/* Inline thinking indicator - shown in editor */
 .smtcmp-thinking-indicator-inline {
   display: inline-flex;
   align-items: center;
@@ -14,7 +14,7 @@
   line-height: 1;
 }
 
-/* 旋转的 Sparkles 图标 */
+/* Spinning Sparkles icon */
 .smtcmp-thinking-icon {
   position: relative;
   width: 18px;
@@ -43,7 +43,7 @@
   }
 }
 
-/* 高光流动的文字 */
+/* Shimmer text effect */
 .smtcmp-thinking-text {
   font-size: var(--font-ui-medium);
   font-weight: var(--font-normal);
@@ -125,7 +125,7 @@
   }
 }
 
-/* 保留旧的 dot-loader 作为后备 */
+/* Legacy dot-loader as fallback */
 .smtcmp-dot-loader {
   display: inline-block;
   text-align: left;
@@ -542,7 +542,7 @@
   background: var(--background-modifier-hover);
 }
 
-/* 视图切换标签页样式 - 手风琴展开效果 */
+/* View toggle tabs - accordion expand effect */
 .smtcmp-view-toggle {
   display: inline-flex;
   position: relative;
@@ -1023,4 +1023,194 @@
 .smtcmp-llm-info-icon--footer {
   height: var(--size-4-4);
   width: var(--size-4-4);
+}
+
+/* ── Message content — ported from Copilot ── */
+.smtcmp-message-content {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+/* Paragraphs: remove default browser margins for tighter spacing */
+.smtcmp-message-content p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Tables */
+.smtcmp-message-content table {
+  border-collapse: collapse;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+.smtcmp-message-content td,
+.smtcmp-message-content th {
+  padding: var(--size-2-2) var(--size-4-2);
+  border: var(--table-border-width) solid var(--table-border-color);
+}
+.smtcmp-message-content th {
+  font-weight: var(--table-header-weight);
+  background-color: var(--table-header-background);
+}
+
+/* Inline code */
+.smtcmp-message-content code {
+  background-color: var(--code-background);
+  padding: 2px 4px;
+  border-radius: 3px;
+  color: var(--code-normal);
+}
+
+/* Lists */
+.smtcmp-message-content ol,
+.smtcmp-message-content ul {
+  padding-left: 20px;
+  margin: 10px;
+}
+
+/* ── Code block copy button on hover ── */
+.smtcmp-message-content pre {
+  position: relative;
+  background-color: var(--background-primary-alt);
+  border-radius: 4px;
+  padding: 10px;
+  border: 1px solid var(--background-modifier-border);
+}
+.smtcmp-message-content pre code {
+  background-color: transparent;
+  padding: 0;
+  color: var(--code-normal);
+  line-height: 1.5;
+  display: block;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.smtcmp-message-content pre .copy-code-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 4px 8px;
+  color: var(--text-muted);
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 0 4px 0 4px;
+  font-size: 0.8em;
+  opacity: 0;
+  transition: all 0.1s ease;
+}
+.smtcmp-message-content pre:hover .copy-code-button {
+  opacity: 1;
+}
+.smtcmp-message-content pre .copy-code-button:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* ── Tool call shimmer animation ── */
+.smtcmp-toolcall-container.is-executing {
+  background: linear-gradient(
+    90deg,
+    var(--background-secondary) 0%,
+    var(--background-primary-alt) 50%,
+    var(--background-secondary) 100%
+  );
+  background-size: 200% 100%;
+  animation: smtcmp-tool-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes smtcmp-tool-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ── Scroll-to-bottom floating button ── */
+.smtcmp-scroll-to-bottom-button {
+  position: sticky;
+  bottom: 8px;
+  float: right;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.smtcmp-scroll-to-bottom-button:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* ── Message error boundary ── */
+.smtcmp-message-error-boundary {
+  padding: var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+.smtcmp-message-error-boundary button {
+  font-size: var(--font-ui-smaller);
+  padding: var(--size-2-1) var(--size-4-2);
+  cursor: pointer;
+}
+
+/* ── Inline chat error block ── */
+.smtcmp-chat-error-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3);
+  margin: var(--size-4-2) 0;
+  background: color-mix(in srgb, var(--text-error) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-error) 20%, transparent);
+  border-radius: var(--radius-m);
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+}
+.smtcmp-chat-error-block-message {
+  word-break: break-word;
+}
+.smtcmp-chat-error-block-retry {
+  align-self: flex-start;
+  padding: var(--size-2-3) var(--size-4-2);
+  font-size: var(--font-ui-smaller);
+  border-radius: var(--radius-s);
+  border: 1px solid color-mix(in srgb, var(--text-error) 30%, transparent);
+  background: transparent;
+  color: var(--text-error);
+  cursor: pointer;
+}
+.smtcmp-chat-error-block-retry:hover {
+  background: color-mix(in srgb, var(--text-error) 12%, transparent);
+}
+
+/* ── Reduced-motion: disable chat animations ── */
+@media (prefers-reduced-motion: reduce) {
+  .smtcmp-thinking-icon-svg,
+  .smtcmp-thinking-text,
+  .smtcmp-dot-loader-minimal span,
+  .smtcmp-dot-loader::after,
+  .smtcmp-toolcall-container.is-executing {
+    animation: none !important;
+  }
 }
